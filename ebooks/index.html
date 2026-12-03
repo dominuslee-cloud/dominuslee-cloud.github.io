@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>흰달 서점 | 전자책 모음</title>
+<meta name="description" content="흰달(이상훈)의 전자책과 디지털 상품을 한곳에 모았습니다. 각 책의 판매처로 바로 이동할 수 있습니다.">
+<meta name="author" content="흰달">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="흰달 서점">
+<meta property="og:title" content="흰달 서점 | 전자책 모음">
+<meta property="og:description" content="흰달(이상훈)의 전자책과 디지털 상품을 한곳에 모았습니다. 각 책의 판매처로 바로 이동할 수 있습니다.">
+<meta property="og:url" content="https://dominuslee-cloud.github.io/ebooks/">
+<meta property="og:image" content="https://dominuslee-cloud.github.io/ebooks/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="흰달 서점 | 전자책 모음">
+<meta name="twitter:description" content="흰달(이상훈)의 전자책과 디지털 상품을 한곳에 모았습니다.">
+<meta name="twitter:image" content="https://dominuslee-cloud.github.io/ebooks/assets/og.png">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root{
+    --bg:#FAF7F2; --paper:#FFFFFF; --ink:#1F2433; --ink-2:#4A5063; --muted:#6B7080;
+    --line:#ECE5DA; --frame:#F3EEE6; --accent:#1F3A5F; --accent-ink:#FFFFFF; --gold:#B08A4E;
+    --radius:14px; --gap:10px; --cover-w:78px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header.hero{padding:10px 0 2px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .brand .moon{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 45%,#E9DFCC 46% 100%);box-shadow:0 0 0 1px #E2D6C0}
+  h1{font-family:"Noto Serif KR",serif;font-weight:700;font-size:22px;line-height:1.3;margin-top:4px;letter-spacing:-.01em}
+  .lead{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+  section.group{margin-top:10px}
+  .group-head{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px}
+  .group-head h2{font-size:14px;font-weight:700;color:var(--accent)}
+  .group-head .count{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+  .card{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:0 1px 2px rgba(31,36,51,.04),0 6px 18px rgba(31,36,51,.05)}
+  .cover{flex:0 0 var(--cover-w);width:var(--cover-w);aspect-ratio:2/3;border-radius:8px;background:var(--frame);display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:flex-start}
+  .cover img{width:100%;height:100%;object-fit:contain;display:block}
+  .body{flex:1;min-width:0;display:flex;flex-direction:column}
+  .chip{align-self:flex-start;font-size:11px;font-weight:600;color:var(--gold);background:#FBF5EA;border:1px solid #F0E3CC;border-radius:999px;padding:1px 8px}
+  .title{font-size:15px;font-weight:700;line-height:1.33;margin-top:4px;color:var(--ink)}
+  .sub{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+  .meta{font-size:12px;color:var(--muted);margin-top:4px}
+  .meta b{color:var(--ink);font-weight:700}
+  .cta{margin-top:auto;padding-top:6px}
+  .btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 13px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;text-decoration:none;transition:background .15s}
+  .btn:hover,.btn:focus-visible{background:#152a46}
+  .btn:focus-visible{outline:3px solid #C9D6E8;outline-offset:2px}
+  .setnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:var(--gap);padding:9px 12px;background:#FBF5EA;border:1px solid #F0E3CC;border-radius:12px;font-size:12.5px;color:var(--ink-2)}
+  .setnote b{color:var(--ink)}
+  .setnote .sr{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .setnote a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+  footer{margin:28px 0 36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--accent);font-weight:600}
+  footer p+p{margin-top:6px}
+  @media (min-width:720px){
+    :root{--cover-w:120px;--gap:18px;--radius:16px}
+    header.hero{padding:44px 0 14px}
+    h1{font-size:34px}
+    .lead{font-size:15px}
+    section.group{margin-top:28px}
+    .group-head h2{font-size:16px}
+    .grid{grid-template-columns:1fr 1fr}
+    .card{padding:16px;gap:18px}
+    .title{font-size:17px}
+    .sub{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><span class="moon" aria-hidden="true"></span>Whitemoon Books</div>
+    <h1>흰달 서점 · 전자책 모음</h1>
+    <p class="lead">흰달(이상훈)의 전자책·디지털 상품 — 버튼을 누르면 판매처로 이동합니다.</p>
+  </header>
+
+  <main>
+    <section class="group" aria-labelledby="g-retire">
+      <div class="group-head"><h2 id="g-retire">은퇴 · 4050 머니</h2><span class="count">5종 + 통합집</span></div>
+      <div class="grid">
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-retire-1.jpg" alt="은퇴 후 첫 1년-1-오늘 뭐하지 불안 끝 표지" width="600" height="900" loading="eager"></div>
+          <div class="body">
+            <span class="chip">크몽 · 은퇴 후 첫 1년 1</span>
+            <h3 class="title">은퇴 후 첫 1년-1-오늘 뭐하지 불안 끝</h3>
+            <p class="sub">은퇴 첫해에 흔들리지 않는 하루 3단계</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>10,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/821971" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-retire-2.jpg" alt="은퇴 후 첫 1년-2-디지털 생존 스킬 표지" width="600" height="900" loading="eager"></div>
+          <div class="body">
+            <span class="chip">크몽 · 은퇴 후 첫 1년 2</span>
+            <h3 class="title">은퇴 후 첫 1년-2-디지털 생존 스킬</h3>
+            <p class="sub">복잡한 무인 키오스크 주문은 &#x27;이 버튼&#x27; 하나만 알면 3분 만에 해결됩니다</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>10,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/822410" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-retire-3.jpg" alt="은퇴 후 첫 1년-3-은퇴 경력 온라인 부업 표지" width="600" height="900" loading="eager"></div>
+          <div class="body">
+            <span class="chip">크몽 · 은퇴 후 첫 1년 3</span>
+            <h3 class="title">은퇴 후 첫 1년-3-은퇴 경력 온라인 부업</h3>
+            <p class="sub">평생 해온 일을 PDF 한 권으로 정리하는 방법</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>10,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/822585" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-retire-4.jpg" alt="은퇴 후 첫 1년-4-은퇴 부부 자녀 대화법 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">크몽 · 은퇴 후 첫 1년 4</span>
+            <h3 class="title">은퇴 후 첫 1년-4-은퇴 부부 자녀 대화법</h3>
+            <p class="sub">하루 종일 같이 있어도 부딪히지 않는 3가지 황금 대화 공식</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>10,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/822593" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-retire-5.jpg" alt="은퇴 후 첫 1년-5-은퇴 생산성 툴 3종 세트 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">크몽 · 은퇴 후 첫 1년 5</span>
+            <h3 class="title">은퇴 후 첫 1년-5-은퇴 생산성 툴 3종 세트</h3>
+            <p class="sub">유튜브보다 쉬운 은퇴자 전용 디지털 다이어리</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>10,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/822603" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="setnote"><span class="st">전5권 통합집 「은퇴 후 첫 1년-통합집(은퇴생활 마스터 세트 전5권)」</span><span class="sr"><b>25,000원</b> <a href="https://kmong.com/gig/825842" target="_blank" rel="noopener">크몽에서 보기 →</a></span></p>
+    </section>
+
+    <section class="group" aria-labelledby="g-work">
+      <div class="group-head"><h2 id="g-work">업무 · 1인 셀러 도구</h2><span class="count">4종</span></div>
+      <div class="grid">
+        <article class="card">
+          <div class="cover"><img src="assets/covers/ridi-0won.jpg" alt="0원 창업의 기술-리스크를 낮추는 창업의 비밀 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">리디</span>
+            <h3 class="title">0원 창업의 기술-리스크를 낮추는 창업의 비밀</h3>
+            <p class="sub">내 돈 한 푼 쓰지 않고 국가 지원금으로 창업 자금을 마련하는 방법을 담은 전자책입니다.</p>
+            <p class="meta">흰달 · 작가와 · <b>15,000원</b></p>
+            <div class="cta"><a class="btn" href="https://ridibooks.com/books/5273015469" target="_blank" rel="noopener">리디에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-ai-excel.jpg" alt="엑셀 함수 외우지 마세요. AI 프롬프트 1줄이면 끝 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">크몽 · AI 엑셀 전자책</span>
+            <h3 class="title">엑셀 함수 외우지 마세요. AI 프롬프트 1줄이면 끝</h3>
+            <p class="sub">AI에게 엑셀 수식을 받아내는 법</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>14,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/850228" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-ai-prompt100.jpg" alt="사무직을 위한 즉시 복붙 AI 프롬프트 100 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">크몽 · AI 업무 전자책</span>
+            <h3 class="title">사무직을 위한 즉시 복붙 AI 프롬프트 100</h3>
+            <p class="sub">프롬프트만 바꿨을 뿐인데 보고서·메일·회의록이 30분 만에 끝났다</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>19,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/848429" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/gumroad.jpg" alt="Ecommerce Profit &amp; Sourcing Calculator 표지" width="600" height="900"></div>
+          <div class="body">
+            <span class="chip">엑셀 템플릿 (XLSX)</span>
+            <h3 class="title">Ecommerce Profit &amp; Sourcing Calculator | Break-Even ROAS Spreadsheet</h3>
+            <p class="sub" lang="en">Know your estimated profit before you buy inventory.</p>
+            <p class="meta">neomall · <b>$12</b> · Gumroad</p>
+            <div class="cta"><a class="btn" href="https://neomall.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener">Gumroad에서 보기 →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g-parent">
+      <div class="group-head"><h2 id="g-parent">스마트폰 · 육아</h2><span class="count">6종</span></div>
+      <div class="grid">
+        <article class="card">
+          <div class="cover"><img src="assets/covers/smartphone.jpg" alt="스마트폰전쟁종료 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">전자책 · PDF</span>
+            <h3 class="title">스마트폰전쟁종료</h3>
+            <p class="sub">5분만 더, 떼쓰던 아이를 변화시키는 대화의 기술</p>
+            <p class="meta">흰달 · 작가와 · <b>13,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=401360352" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/tantrum-1.jpg" alt="떼쓰기훈육대화법-1 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">떼쓰기훈육대화법 1</span>
+            <h3 class="title">떼쓰기훈육대화법-1-마트공개떼쓰기대응법</h3>
+            <p class="sub">이 대사만 알면 마트에서 드러누운 아이 훈육 끝</p>
+            <p class="meta">흰달 · 작가와 · <b>9,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=401741461" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/tantrum-2.jpg" alt="떼쓰기훈육대화법-2 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">떼쓰기훈육대화법 2</span>
+            <h3 class="title">떼쓰기훈육대화법-2-기적의 거절법 30가지</h3>
+            <p class="sub">안돼 없이 아이의 고집을 즉시 멈추는 30가지 마법 문장</p>
+            <p class="meta">흰달 · 작가와 · <b>9,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=401741325" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/tantrum-3.jpg" alt="떼쓰기훈육대화법-3 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">떼쓰기훈육대화법 3</span>
+            <h3 class="title">떼쓰기훈육대화법-3-루틴 떼쓰기 끝</h3>
+            <p class="sub">등원 취침 전쟁을 멈추는 대화 공식</p>
+            <p class="meta">흰달 · 작가와 · <b>9,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=402362123" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/tantrum-4.jpg" alt="떼쓰기훈육대화법-4 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">떼쓰기훈육대화법 4</span>
+            <h3 class="title">떼쓰기훈육대화법-4-형제 자매 싸움 질투 중재 대화법</h3>
+            <p class="sub">이 '5분 대사'만 알면 형제 싸움 중재 고민 끝</p>
+            <p class="meta">흰달 · 작가와 · <b>9,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=402730450" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/tantrum-5.jpg" alt="떼쓰기훈육대화법-5 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">떼쓰기훈육대화법 5</span>
+            <h3 class="title">떼쓰기훈육대화법-5-감정 코칭 대화법</h3>
+            <p class="sub">아이의 울음이 대화로 바뀌는 순간, '감정 언어화' 하나로 상황 끝</p>
+            <p class="meta">흰달 · 작가와 · <b>9,000원</b></p>
+            <div class="cta"><a class="btn" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=406436546" target="_blank" rel="noopener">알라딘에서 보기 →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>이 페이지에서는 결제가 이루어지지 않습니다. 구매와 결제는 각 판매처에서 진행됩니다.</p>
+    <p>흰달 서점 스토어: <a href="https://www.latpeed.com/stores/xwiZR" target="_blank" rel="noopener">래피드에서 보기</a></p>
+    <p>© 흰달 (Whitemoon)</p>
+  </footer>
+</div>
+</body>
+</html>
