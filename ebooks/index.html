@@ -58,9 +58,11 @@
   .sub{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
   .meta{font-size:12px;color:var(--muted);margin-top:4px}
   .meta b{color:var(--ink);font-weight:700}
-  .cta{margin-top:auto;padding-top:6px}
+  .cta{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
   .btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 13px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:600;text-decoration:none;transition:background .15s}
   .btn:hover,.btn:focus-visible{background:#152a46}
+  .btn-ghost{background:transparent;color:var(--accent);border:1px solid #CCD8E7}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:#EEF3F9;color:var(--accent)}
   .btn:focus-visible{outline:3px solid #C9D6E8;outline-offset:2px}
   .setnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:var(--gap);padding:9px 12px;background:#FBF5EA;border:1px solid #F0E3CC;border-radius:12px;font-size:12.5px;color:var(--ink-2)}
   .setnote b{color:var(--ink)}
@@ -93,7 +95,7 @@
 
   <main>
     <section class="group" aria-labelledby="g-retire">
-      <div class="group-head"><h2 id="g-retire">은퇴 · 4050 머니</h2><span class="count">5종 + 통합집</span></div>
+      <div class="group-head"><h2 id="g-retire">은퇴 · 4050 머니</h2><span class="count">7종 + 통합집</span></div>
       <div class="grid">
         <article class="card">
           <div class="cover"><img src="assets/covers/kmong-retire-1.jpg" alt="은퇴 후 첫 1년-1-오늘 뭐하지 불안 끝 표지" width="600" height="900" loading="eager"></div>
@@ -145,12 +147,32 @@
             <div class="cta"><a class="btn" href="https://kmong.com/gig/822603" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
           </div>
         </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-50s-ebook.jpg" alt="50대 첫 전자책 만들기 - AI로 30일 만에 출간 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">크몽 · 50대 첫 전자책</span>
+            <h3 class="title">50대 첫 전자책 만들기 - AI로 30일 만에 출간</h3>
+            <p class="sub">평범한 경험이 매달 돈이 되는 노후 연금으로</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>19,000원</b></p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/896294" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/gumroad-retire-dashboard.jpg" alt="퇴직 후 건보료·국민연금·절세 대시보드 (2026·2027 엑셀) 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">엑셀 템플릿 (XLSX+PDF)</span>
+            <h3 class="title">퇴직 후 건보료·국민연금·절세 대시보드 (2026·2027 엑셀)</h3>
+            <p class="sub">직장가입·지역가입·임의계속 건보료와 국민연금, 연금계좌 절세를 한 파일에서</p>
+            <p class="meta">neomall · <b>₩14,900</b> · Gumroad</p>
+            <div class="cta"><a class="btn" href="https://neomall.gumroad.com/l/retirement-health-insurance-dashboard" target="_blank" rel="noopener">Gumroad에서 보기 →</a></div>
+          </div>
+        </article>
       </div>
       <p class="setnote"><span class="st">전5권 통합집 「은퇴 후 첫 1년-통합집(은퇴생활 마스터 세트 전5권)」</span><span class="sr"><b>25,000원</b> <a href="https://kmong.com/gig/825842" target="_blank" rel="noopener">크몽에서 보기 →</a></span></p>
     </section>
 
     <section class="group" aria-labelledby="g-work">
-      <div class="group-head"><h2 id="g-work">업무 · 1인 셀러 도구</h2><span class="count">4종</span></div>
+      <div class="group-head"><h2 id="g-work">업무 · 1인 셀러 도구</h2><span class="count">5종</span></div>
       <div class="grid">
         <article class="card">
           <div class="cover"><img src="assets/covers/ridi-0won.jpg" alt="0원 창업의 기술-리스크를 낮추는 창업의 비밀 표지" width="600" height="900" loading="lazy"></div>
@@ -188,8 +210,21 @@
             <span class="chip">엑셀 템플릿 (XLSX)</span>
             <h3 class="title">Ecommerce Profit &amp; Sourcing Calculator | Break-Even ROAS Spreadsheet</h3>
             <p class="sub" lang="en">Know your estimated profit before you buy inventory.</p>
-            <p class="meta">neomall · <b>$12</b> · Gumroad</p>
-            <div class="cta"><a class="btn" href="https://neomall.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener">Gumroad에서 보기 →</a></div>
+            <p class="meta">neomall · <b>$12</b> · Gumroad · Etsy</p>
+            <div class="cta">
+              <a class="btn" href="https://neomall.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener">Gumroad에서 보기 →</a>
+              <a class="btn btn-ghost" href="https://www.etsy.com/listing/4632595887/ecommerce-profit-sourcing-calculator" target="_blank" rel="noopener">Etsy에서 보기 →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover"><img src="assets/covers/gumroad-ai-kit.jpg" alt="50+ 1인 사업자 AI 콘텐츠 키트 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">AI 콘텐츠 키트 (7종 세트)</span>
+            <h3 class="title">50+ 1인 사업자 AI 콘텐츠 키트</h3>
+            <p class="sub">AI는 초안, 검수·게시는 직접 — 프롬프트 30종 · 30일 캘린더 · 검수 체크리스트</p>
+            <p class="meta">neomall · <b>₩19,000</b> · Gumroad</p>
+            <div class="cta"><a class="btn" href="https://neomall.gumroad.com/l/50plus-ai-content-kit" target="_blank" rel="noopener">Gumroad에서 보기 →</a></div>
           </div>
         </article>
       </div>
@@ -264,7 +299,7 @@
 
   <footer>
     <p>이 페이지에서는 결제가 이루어지지 않습니다. 구매와 결제는 각 판매처에서 진행됩니다.</p>
-    <p>흰달 서점 스토어: <a href="https://www.latpeed.com/stores/xwiZR" target="_blank" rel="noopener">래피드에서 보기</a></p>
+    <p>흰달 디지털 스토어: <a href="https://neomall.gumroad.com" target="_blank" rel="noopener">Gumroad 스토어 전체 보기 →</a></p>
     <p>혼자 세팅하다 막히셨다면: <a href="/consult/">비대면 맞춤 세팅 진단 리포트 (파일럿) →</a></p>
     <p><a href="/blog/">흰달의 은퇴 머니노트 글 목록 보기 →</a></p>
     <p>© 흰달 (Whitemoon)</p>
