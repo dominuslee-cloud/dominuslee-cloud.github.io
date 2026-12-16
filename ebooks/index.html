@@ -32,6 +32,7 @@
   :root{
     --bg:#FAF7F2; --paper:#FFFFFF; --ink:#1F2433; --ink-2:#4A5063; --muted:#6B7080;
     --line:#ECE5DA; --frame:#F3EEE6; --accent:#1F3A5F; --accent-ink:#FFFFFF; --gold:#B08A4E;
+    --soft:#FBF5EA; --soft-line:#F0E3CC;
     --radius:14px; --gap:10px; --cover-w:78px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -68,6 +69,23 @@
   .setnote b{color:var(--ink)}
   .setnote .sr{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
   .setnote a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+  .mini{display:grid;grid-template-columns:1fr;gap:8px}
+  .mini .m{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .mini .m h3{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mini .m h3 .toss{font-size:10.5px;font-weight:700;color:#2E6FD9;background:#F1F6FF;border:1px solid #D6E4FB;border-radius:999px;padding:1px 6px}
+  .mini .m p{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+  .promo{margin-top:20px;padding:15px 16px;background:linear-gradient(180deg,#FFFFFF 0%,#FBF5EA 100%);border:1px solid var(--soft-line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(31,36,51,.04),0 6px 18px rgba(31,36,51,.05);display:flex;flex-direction:column;gap:12px}
+  .promo .k{font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+  .promo h2{font-size:16px;font-weight:800;color:var(--accent);margin-top:3px;line-height:1.35}
+  .promo p.s{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .promo .btn{align-self:flex-start}
+  @media (min-width:720px){
+    .mini{grid-template-columns:1fr 1fr 1fr}
+    .mini .m{padding:14px 15px}
+    .promo{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px}
+    .promo h2{font-size:18px}
+    .promo .btn{flex:0 0 auto;align-self:auto}
+  }
   footer{margin:28px 0 36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   footer a{color:var(--accent);font-weight:600}
   footer p+p{margin-top:6px}
@@ -94,6 +112,25 @@
   </header>
 
   <main>
+    <section class="group" aria-labelledby="g-free">
+      <div class="group-head"><h2 id="g-free">먼저 무료로 써보기 · 토스 미니앱 3종</h2><span class="count">로그인·결제 없음</span></div>
+      <div class="mini">
+        <div class="m">
+          <h3>퇴사 버티기 계산기 <span class="toss">토스 미니앱</span></h3>
+          <p>월 생활비·현금성 자산·월 수입만 넣으면 내 돈으로 몇 개월 버틸 수 있는지 바로 나옵니다.</p>
+        </div>
+        <div class="m">
+          <h3>퇴직 건보료 비교 <span class="toss">토스 미니앱</span></h3>
+          <p>직장가입·지역가입·임의계속가입 보험료를 같은 조건에 놓고 한 번에 비교합니다.</p>
+        </div>
+        <div class="m">
+          <h3>2027 만세력 <span class="toss">토스 미니앱</span></h3>
+          <p>생년월일로 보는 2027 정미년 재물운과 세운. 사주를 몰라도 1분이면 끝납니다.</p>
+        </div>
+      </div>
+      <p class="setnote"><span class="st">토스 앱 → 오른쪽 위 <b>전체(≡)</b> → <b>미니앱</b> → 이름으로 검색</span><span class="sr">설치 없이 바로 실행</span></p>
+    </section>
+
     <section class="group" aria-labelledby="g-retire">
       <div class="group-head"><h2 id="g-retire">은퇴 · 4050 머니</h2><span class="count">7종 + 통합집</span></div>
       <div class="grid">
@@ -172,8 +209,18 @@
     </section>
 
     <section class="group" aria-labelledby="g-work">
-      <div class="group-head"><h2 id="g-work">업무 · 1인 셀러 도구</h2><span class="count">5종</span></div>
+      <div class="group-head"><h2 id="g-work">업무 · 1인 셀러 도구</h2><span class="count">6종</span></div>
       <div class="grid">
+        <article class="card">
+          <div class="cover"><img src="assets/covers/kmong-margin-calculator.jpg" alt="국내 셀러 마진 계산기 표지" width="600" height="900" loading="lazy"></div>
+          <div class="body">
+            <span class="chip">엑셀 템플릿 (XLSX 3시트)</span>
+            <h3 class="title">국내 셀러 마진 계산기 - 쿠팡/스마트스토어 엑셀</h3>
+            <p class="sub">매입가·수수료·부가세·광고비까지 넣으면 건당 순이익과 손익분기 ROAS, 목표를 지키는 최대 매입가가 바로 나옵니다</p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>12,000원</b> (출시 2주 특가)</p>
+            <div class="cta"><a class="btn" href="https://kmong.com/gig/904705" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
+          </div>
+        </article>
         <article class="card">
           <div class="cover"><img src="assets/covers/ridi-0won.jpg" alt="0원 창업의 기술-리스크를 낮추는 창업의 비밀 표지" width="600" height="900" loading="lazy"></div>
           <div class="body">
@@ -200,7 +247,7 @@
             <span class="chip">크몽 · AI 업무 전자책</span>
             <h3 class="title">사무직을 위한 즉시 복붙 AI 프롬프트 100</h3>
             <p class="sub">프롬프트만 바꿨을 뿐인데 보고서·메일·회의록이 30분 만에 끝났다</p>
-            <p class="meta">흰달크리에이터 · 크몽 · <b>19,000원</b></p>
+            <p class="meta">흰달크리에이터 · 크몽 · <b>14,000원</b> (정가 19,000원)</p>
             <div class="cta"><a class="btn" href="https://kmong.com/gig/848429" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
           </div>
         </article>
@@ -228,6 +275,7 @@
           </div>
         </article>
       </div>
+      <p class="setnote"><span class="st">「사무직을 위한 즉시 복붙 AI 프롬프트 100」은 3단 구성 — STANDARD 14,000원 / DELUXE 49,000원 / PREMIUM 149,000원</span><span class="sr"><b>12월 28일까지 할인</b> <a href="https://kmong.com/gig/848429" target="_blank" rel="noopener">크몽에서 보기 →</a></span></p>
     </section>
 
     <section class="group" aria-labelledby="g-parent">
@@ -295,12 +343,21 @@
         </article>
       </div>
     </section>
+    <aside class="promo" aria-labelledby="p-consult">
+      <div>
+        <p class="k">혼자 세팅하다 막히셨다면</p>
+        <h2 id="p-consult">비대면 AI 세팅 진단 리포트 · 49,000원</h2>
+        <p class="s">채널 주소와 고민만 보내주시면 48시간 안에 진단표(PDF)와 2주 체크리스트를 메일로 드립니다. 화상·전화 없이 진행합니다.</p>
+      </div>
+      <a class="btn" href="/consult/">진단 안내 보기 →</a>
+    </aside>
   </main>
 
   <footer>
     <p>이 페이지에서는 결제가 이루어지지 않습니다. 구매와 결제는 각 판매처에서 진행됩니다.</p>
     <p>흰달 디지털 스토어: <a href="https://neomall.gumroad.com" target="_blank" rel="noopener">Gumroad 스토어 전체 보기 →</a></p>
-    <p>혼자 세팅하다 막히셨다면: <a href="/consult/">비대면 맞춤 세팅 진단 리포트 (파일럿) →</a></p>
+    <p>무료로 먼저 보기: <a href="/checklist/">은퇴 첫 1년 필수 체크리스트(PDF)</a> · <a href="/calc/">건강보험료 계산기</a></p>
+    <p>혼자 세팅하다 막히셨다면: <a href="/consult/">비대면 맞춤 세팅 진단 리포트 →</a></p>
     <p><a href="/blog/">흰달의 은퇴 머니노트 글 목록 보기 →</a></p>
     <p>© 흰달 (Whitemoon)</p>
   </footer>

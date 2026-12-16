@@ -87,6 +87,13 @@
   .setnote b{color:var(--ink)}
   .setnote a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 
+  .mini{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .mini .m{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .mini .m h3{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mini .m h3 .toss{font-size:10.5px;font-weight:700;color:#2E6FD9;background:#F1F6FF;border:1px solid #D6E4FB;border-radius:999px;padding:1px 6px}
+  .mini .m p{font-size:13px;color:var(--ink-2);margin-top:4px}
+  .mini .m .how{font-size:12.5px;color:var(--muted);margin-top:6px}
+
   footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   footer a{color:var(--accent);font-weight:600;text-decoration:none}
   footer p+p{margin-top:6px}
@@ -104,6 +111,8 @@
     ul.inside{grid-template-columns:1fr 1fr}
     .cards{grid-template-columns:1fr 1fr;gap:16px}
     .card{padding:18px;gap:16px}
+    .mini{grid-template-columns:1fr 1fr;gap:16px}
+    .mini .m{padding:16px 17px}
   }
 </style>
 </head>
@@ -180,12 +189,54 @@
           <span class="chip">크몽 · AI 업무</span>
           <h3>사무직을 위한 즉시 복붙 AI 프롬프트 100</h3>
           <p>보고서·메일·회의록을 30분 만에 끝내는 프롬프트 100개. 견적서와 사업 서류에도 그대로 씁니다.</p>
-          <p class="price">흰달크리에이터 · 크몽 · <b>19,000원</b></p>
+          <p class="price">흰달크리에이터 · 크몽 · <b>14,000원</b> (정가 19,000원 · 12/28까지)</p>
           <div class="cta"><a class="btn-sm" href="https://kmong.com/gig/848429" target="_blank" rel="noopener">크몽에서 보기 →</a></div>
         </div>
       </article>
     </div>
     <p class="setnote"><span>전자책 15종을 한 페이지에 모았습니다.</span><a href="https://dominuslee-cloud.github.io/ebooks/">흰달 전자책 모음 →</a></p>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">이 체크리스트의 숫자, 내 경우로 계산해 보기</h2>
+    <p class="h2sub">토스 앱에서 바로 열리는 무료 미니앱입니다. 설치도, 결제도 없습니다</p>
+    <div class="mini">
+      <div class="m">
+        <h3>퇴사 버티기 계산기 <span class="toss">토스 미니앱</span></h3>
+        <p>생활비와 현금성 자산, 예상 월 수입만 넣으면 내 돈으로 몇 개월 버틸 수 있는지 바로 나옵니다.</p>
+        <p class="how">토스 앱 → 전체(≡) → 미니앱 → <b>퇴사 버티기 계산기</b></p>
+      </div>
+      <div class="m">
+        <h3>퇴직 건보료 비교 <span class="toss">토스 미니앱</span></h3>
+        <p>위 PART 2의 임의계속가입 36개월, 내 경우엔 얼마인지 직장·지역·임의계속을 같은 조건으로 비교합니다.</p>
+        <p class="how">토스 앱 → 전체(≡) → 미니앱 → <b>퇴직 건보료 비교</b></p>
+      </div>
+    </div>
+    <p class="setnote"><span>미니앱은 토스 앱 오른쪽 위 <b>전체(≡)</b> 탭의 <b>미니앱</b>에서 이름으로 검색합니다. <b>2027 만세력</b>도 무료로 들어 있습니다.</span></p>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">준비를 더 이어가려면</h2>
+    <p class="h2sub">계산은 앱으로, 정리는 책과 워크북으로, 순서는 진단으로</p>
+    <div class="cards">
+      <article class="card">
+        <div class="body">
+          <span class="chip">전자책 · 엑셀 워크북</span>
+          <h3>전자책·워크북 모음</h3>
+          <p>은퇴 후 첫 1년 시리즈부터 퇴직 후 건보료·국민연금 대시보드(₩14,900), 국내 셀러 마진 계산기까지 한 페이지에 모았습니다.</p>
+          <div class="cta"><a class="btn-sm" href="/ebooks/">전자책 모음 보기 →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="body">
+          <span class="chip">비대면 · 49,000원</span>
+          <h3>비대면 AI 세팅 진단 리포트</h3>
+          <p>채널 주소와 막힌 지점만 보내면 48시간 안에 진단표(PDF)와 2주 실행 순서를 메일로 받습니다. 화상·전화 없이 진행합니다.</p>
+          <div class="cta"><a class="btn-sm" href="/consult/">진단 안내 보기 →</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="setnote"><span>혼자 계산하다 막히면 무료 계산기도 있습니다.</span><a href="/calc/">건보료 임의계속가입 계산기 →</a></p>
   </section>
 
   <footer>

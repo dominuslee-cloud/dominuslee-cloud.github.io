@@ -109,6 +109,12 @@
   .setnote b{color:var(--ink)}
   .setnote a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 
+  .mini{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .mini .m{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .mini .m h3{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mini .m h3 .toss{font-size:10.5px;font-weight:700;color:#2E6FD9;background:#F1F6FF;border:1px solid #D6E4FB;border-radius:999px;padding:1px 6px}
+  .mini .m p{font-size:13px;color:var(--ink-2);margin-top:4px}
+
   footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   footer a{color:var(--accent);font-weight:600;text-decoration:none}
   footer p+p{margin-top:6px}
@@ -127,6 +133,8 @@
     ul.inside{grid-template-columns:1fr 1fr}
     .cards{grid-template-columns:1fr 1fr;gap:16px}
     .card{padding:18px;gap:16px}
+    .mini{grid-template-columns:1fr 1fr 1fr;gap:16px}
+    .mini .m{padding:16px 17px}
   }
 </style>
 </head>
@@ -289,7 +297,27 @@
         </div>
       </article>
     </div>
-    <p class="setnote"><span>전자책 15종과 크몽 상품은 한 페이지에 모아 두었습니다.</span><a href="/ebooks/">전자책 모음 →</a></p>
+    <p class="setnote"><span>전자책 15종과 엑셀 워크북(퇴직 후 건보료·국민연금 대시보드 ₩14,900, 국내 셀러 마진 계산기)은 한 페이지에 모아 두었습니다.</span><a href="/ebooks/">전자책·워크북 모음 →</a></p>
+  </section>
+
+  <section aria-labelledby="s7">
+    <h2 id="s7">신청 전에 무료로 계산해 보실 수 있습니다</h2>
+    <p class="h2sub">토스 앱에서 바로 실행되는 무료 미니앱입니다. 설치도, 결제도 없습니다</p>
+    <div class="mini">
+      <div class="m">
+        <h3>퇴사 버티기 계산기 <span class="toss">토스 미니앱</span></h3>
+        <p>월 생활비·현금성 자산·월 수입만 넣으면 내 돈으로 몇 개월 버틸 수 있는지 계산됩니다.</p>
+      </div>
+      <div class="m">
+        <h3>퇴직 건보료 비교 <span class="toss">토스 미니앱</span></h3>
+        <p>직장가입·지역가입·임의계속가입 보험료를 같은 조건에 놓고 비교합니다.</p>
+      </div>
+      <div class="m">
+        <h3>2027 만세력 <span class="toss">토스 미니앱</span></h3>
+        <p>생년월일로 보는 2027 정미년 재물운과 세운을 1분 만에 정리합니다.</p>
+      </div>
+    </div>
+    <p class="setnote"><span>토스 앱 오른쪽 위 <b>전체(≡)</b> → <b>미니앱</b> → 이름으로 검색하면 나옵니다.</span><a href="/checklist/">무료 체크리스트 받기 →</a></p>
   </section>
 
   <footer>
