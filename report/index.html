@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퇴직 D-365 맞춤 리포트 (시험판) | 흰달</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <style>
+    :root { --navy:#1e3a5f; --bg:#f4f6f9; --card:#fff; --border:#d8e0ea; --text:#1c2430; --muted:#526071; --accent:#0f766e; --accent-bg:#ecfdf5; --warn:#92400e; --warn-bg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:20px 14px 48px; background:var(--bg); color:var(--text); font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; font-size:16px; line-height:1.6; word-break:keep-all; }
+    .container { max-width:720px; margin:0 auto; }
+    .header { background:var(--navy); color:#fff; padding:24px 22px; border-radius:14px; margin-bottom:16px; }
+    .header h1 { margin:0 0 6px; font-size:22px; line-height:1.4; }
+    .header p { margin:0; font-size:14px; color:#dce6f2; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px; }
+    .card h2 { margin:0 0 12px; font-size:18px; color:#142338; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-weight:700; font-size:15px; margin-bottom:4px; }
+    .hint { font-size:13px; color:var(--muted); margin:0 0 6px; }
+    .iw { display:flex; align-items:center; border:1.5px solid #bfc9d6; border-radius:10px; padding:0 12px; background:#fff; }
+    .iw input, .iw select { width:100%; min-height:46px; border:none; outline:none; font-size:17px; font-weight:700; background:transparent; font-family:inherit; color:var(--text); }
+    .unit { font-size:14px; font-weight:700; color:var(--muted); margin-left:6px; white-space:nowrap; }
+    .btn { width:100%; min-height:54px; border:none; border-radius:12px; background:var(--navy); color:#fff; font-size:18px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:8px; }
+    .btn.secondary { background:#fff; color:var(--navy); border:1.5px solid var(--navy); }
+    #report { display:none; }
+    #report.show { display:block; }
+    .rep-head { border-bottom:2px solid var(--navy); padding-bottom:10px; margin-bottom:14px; }
+    .rep-head h2 { margin:0; font-size:21px; color:var(--navy); }
+    .rep-head p { margin:2px 0 0; font-size:13px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:14.5px; margin:6px 0 10px; }
+    th, td { border-bottom:1px solid var(--border); padding:8px 6px; text-align:left; vertical-align:top; }
+    th { background:#f6f8fb; font-weight:700; white-space:nowrap; }
+    td.num { text-align:right; font-weight:700; white-space:nowrap; }
+    .best { background:var(--accent-bg); }
+    .callout { background:var(--accent-bg); border:1.5px solid var(--accent); border-radius:10px; padding:12px 14px; font-weight:700; color:#065f46; margin:8px 0 12px; }
+    .callout.warn { background:var(--warn-bg); border-color:#f59e0b; color:var(--warn); }
+    ol.actions { padding-left:20px; margin:6px 0 0; }
+    ol.actions li { margin-bottom:8px; }
+    .disclaimer { font-size:12.5px; color:var(--muted); line-height:1.6; border-top:1px solid var(--border); padding-top:10px; margin-top:14px; }
+    .proto { background:#fef2f2; border:1px dashed #ef4444; color:#991b1b; border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:14px; }
+    @media print {
+      body { background:#fff; padding:0; font-size:12.5px; }
+      .no-print { display:none !important; }
+      .card { border:none; padding:0; margin:0 0 10px; }
+      #report { display:block !important; }
+      .section { page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="proto no-print">시험판(비공개·비홍보). 판매 전 검수용 페이지입니다. 링크를 외부에 공유하지 마세요.</div>
+
+  <div class="header no-print">
+    <h1>퇴직 D-365 맞춤 리포트</h1>
+    <p>건강보험료 · 국민연금 수령 시점 · 월 현금흐름을 한 장으로 정리합니다. 입력값은 이 브라우저 밖으로 전송되지 않습니다.</p>
+  </div>
+
+  <div class="card no-print" id="form">
+    <div class="grid">
+      <div><label for="name">리포트에 표시할 이름</label><p class="hint">비워 두어도 됩니다</p><div class="iw"><input id="name" type="text" placeholder="예: 홍길동" /></div></div>
+      <div><label for="birth">출생 연도</label><p class="hint">국민연금 수령 개시 나이 계산에 씁니다</p><div class="iw"><input id="birth" type="number" inputmode="numeric" value="1968" /><span class="unit">년</span></div></div>
+      <div><label for="retireYear">퇴직 예정 연도</label><p class="hint">&nbsp;</p><div class="iw"><input id="retireYear" type="number" inputmode="numeric" value="2027" /><span class="unit">년</span></div></div>
+      <div><label for="salary">퇴직 직전 월 급여(세전)</label><p class="hint">보수월액 기준</p><div class="iw"><input id="salary" type="number" inputmode="numeric" value="450" /><span class="unit">만원</span></div></div>
+      <div><label for="afterIncome">퇴직 후 월 소득</label><p class="hint">임대·사업·이자 등, 국민연금 제외</p><div class="iw"><input id="afterIncome" type="number" inputmode="numeric" value="0" /><span class="unit">만원</span></div></div>
+      <div><label for="taxBase">주택 등 재산세 과세표준</label><p class="hint">모르면 공시가격 × 0.6</p><div class="iw"><input id="taxBase" type="number" inputmode="numeric" value="30000" /><span class="unit">만원</span></div></div>
+      <div><label for="pension">예상 국민연금(정상 수령 시 월)</label><p class="hint">국민연금공단 '내 연금 알아보기' 금액</p><div class="iw"><input id="pension" type="number" inputmode="numeric" value="120" /><span class="unit">만원</span></div></div>
+      <div><label for="fixed">월 고정 생활비</label><p class="hint">건보료 제외, 대출·보험·관리비 포함</p><div class="iw"><input id="fixed" type="number" inputmode="numeric" value="250" /><span class="unit">만원</span></div></div>
+      <div><label for="savings">퇴직 시 쓸 수 있는 현금성 자산</label><p class="hint">퇴직금·예금 등</p><div class="iw"><input id="savings" type="number" inputmode="numeric" value="15000" /><span class="unit">만원</span></div></div>
+      <div><label for="dependent">직장 다니는 가족(피부양자 등재 가능)</label><p class="hint">&nbsp;</p><div class="iw"><select id="dependent"><option value="no">없음</option><option value="yes">있음</option></select></div></div>
+    </div>
+    <button class="btn" id="makeBtn" type="button">리포트 만들기</button>
+  </div>
+
+  <div class="card" id="report">
+    <div class="rep-head">
+      <h2 id="repTitle">퇴직 D-365 맞춤 리포트</h2>
+      <p id="repDate"></p>
+    </div>
+
+    <div class="section">
+      <h2>1. 지금 결론</h2>
+      <div id="headline" class="callout"></div>
+    </div>
+
+    <div class="section">
+      <h2>2. 퇴직 후 건강보험료 (2026년 요율)</h2>
+      <table id="healthTable"></table>
+      <div id="depNote"></div>
+    </div>
+
+    <div class="section">
+      <h2>3. 국민연금 언제 받을까</h2>
+      <p class="hint" id="pensionAgeNote"></p>
+      <table id="pensionTable"></table>
+    </div>
+
+    <div class="section">
+      <h2>4. 연금 개시 전까지 월 현금흐름</h2>
+      <table id="cashTable"></table>
+      <div id="cashNote"></div>
+    </div>
+
+    <div class="section">
+      <h2>5. 퇴직 전 해야 할 일 3가지</h2>
+      <ol class="actions" id="actions"></ol>
+    </div>
+
+    <p class="disclaimer">이 리포트는 입력값과 2026년 공개 요율(건강보험료율 7.19%, 장기요양 13.14%, 재산 부과점수당 211.5원, 재산 기본공제 1억 원, 국민연금 조기수령 연 6% 감액·연기 연 7.2% 가산)로 계산한 모의 결과입니다. 세무·법률·투자 자문이 아니며 실제 고지액과 다를 수 있습니다. 정확한 금액은 국민건강보험공단(1577-1000)과 국민연금공단(1355)에서 확인하세요.</p>
+
+    <div class="no-print">
+      <button class="btn" type="button" onclick="window.print()">PDF로 저장 / 인쇄</button>
+      <button class="btn secondary" type="button" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">입력값 고치기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PROPERTY_BRACKETS = [
+    [450,22],[900,44],[1350,66],[1800,97],[2250,122],[2700,146],[3150,171],[3600,195],[4050,219],[4500,244],
+    [5020,268],[5590,294],[6220,320],[6930,344],[7710,365],[8590,386],[9570,412],[10700,439],[11900,465],[13300,490],
+    [14800,516],[16400,535],[18300,559],[20400,586],[22700,611],[25300,637],[28100,659],[31300,681],[34900,706],[38800,731],
+    [43200,757],[48100,785],[53600,812],[59700,841],[66500,881],[74000,921],[82400,961],[91800,1001],[103000,1041],[114000,1091],
+    [127000,1141],[142000,1191],[158000,1241],[176000,1291],[196000,1341],[218000,1391],[242000,1451],[270000,1511],[300000,1571],[330000,1641],
+    [363000,1711],[399300,1781],[439230,1851],[483153,1921],[531468,1991],[584615,2061],[643077,2131],[707385,2201],[778124,2271],[Infinity,2341]
+  ];
+  const MONTHLY_FLOOR = 20160;
+  const f10 = v => Math.floor(v / 10) * 10;
+  const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  const man = n => (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원';
+  const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function propScore(netMan) {
+    if (netMan <= 0) return 0;
+    for (const [lim, sc] of PROPERTY_BRACKETS) if (netMan <= lim) return sc;
+    return 2341;
+  }
+  function normalPensionAge(birth) {
+    if (birth <= 1952) return 60;
+    if (birth <= 1956) return 61;
+    if (birth <= 1960) return 62;
+    if (birth <= 1964) return 63;
+    if (birth <= 1968) return 64;
+    return 65;
+  }
+
+  function make() {
+    const name = document.getElementById('name').value.trim();
+    const birth = num('birth'), retireYear = num('retireYear');
+    const salary = num('salary') * 10000, after = num('afterIncome') * 10000;
+    const taxBase = num('taxBase'), pension = num('pension') * 10000;
+    const fixed = num('fixed') * 10000, savings = num('savings') * 10000;
+    const hasDep = document.getElementById('dependent').value === 'yes';
+
+    // 건강보험료
+    const volH = f10(salary * 0.0719 * 0.5), volC = f10(volH * 0.1314), vol = volH + volC;
+    const incH = f10(after * 0.0719);
+    const sc = propScore(Math.max(0, Math.round(taxBase) - 10000));
+    const propH = f10(sc * 211.5);
+    let locH = incH + propH, floored = false;
+    if (locH < MONTHLY_FLOOR) { locH = MONTHLY_FLOOR; floored = true; }
+    const locC = f10(locH * 0.1314), loc = locH + locC;
+
+    const annualIncome = after * 12;
+    const depIncomeOk = annualIncome <= 20000000;
+    const depPropOk = taxBase <= 54000 || (taxBase <= 90000 && annualIncome <= 10000000);
+    const depOk = hasDep && depIncomeOk && depPropOk;
+
+    const options = [
+      { k: '임의계속가입(최대 36개월)', v: vol, d: `직장 시절 본인부담분 유지 · 건강 ${won(volH)} + 요양 ${won(volC)}` },
+      { k: '지역가입자', v: loc, d: `소득 ${won(incH)} + 재산 ${sc}점 ${won(propH)} + 요양 ${won(locC)}${floored ? ' (최저보험료)' : ''}` }
+    ];
+    if (depOk) options.push({ k: '가족 직장가입자의 피부양자', v: 0, d: '소득·재산 요건 충족 시 보험료 없음' });
+    const best = options.reduce((a, b) => (b.v < a.v ? b : a));
+    document.getElementById('healthTable').innerHTML =
+      '<tr><th>방식</th><th>월 예상액</th><th>내역</th></tr>' +
+      options.map(o => `<tr class="${o === best ? 'best' : ''}"><td>${o.k}</td><td class="num">${won(o.v)}</td><td>${o.d}</td></tr>`).join('');
+    let depMsg;
+    if (!hasDep) depMsg = '직장에 다니는 가족이 없어 피부양자 등재는 계산에서 뺐습니다.';
+    else if (depOk) depMsg = '입력값 기준으로 피부양자 소득·재산 요건을 충족합니다. 등재가 가능하면 건보료가 0원이므로 가장 먼저 확인하세요.';
+    else depMsg = `피부양자 요건 미충족 예상: ${!depIncomeOk ? '연 소득 2,000만원 초과' : ''}${!depIncomeOk && !depPropOk ? ', ' : ''}${!depPropOk ? '재산 과세표준 기준 초과(5.4억 초과 시 연 소득 1,000만원 이하 + 9억 이하 필요)' : ''}.`;
+    document.getElementById('depNote').innerHTML = `<p class="hint">${depMsg}</p>`;
+
+    // 국민연금
+    const nAge = normalPensionAge(birth);
+    const retireAge = retireYear - birth;
+    const rows = [];
+    for (let d = -5; d <= 5; d++) {
+      if (d !== -5 && d !== -3 && d !== -1 && d !== 0 && d !== 1 && d !== 3 && d !== 5) continue;
+      const rate = d < 0 ? 1 + 0.06 * d : 1 + 0.072 * d;
+      rows.push({ age: nAge + d, year: birth + nAge + d, m: pension * rate, d });
+    }
+    // 정상 수령 대비 누적 역전 시점(조기 5년 vs 정상)
+    const early = pension * 0.7;
+    const breakEvenYears = (early * 12 * 5) / ((pension - early) * 12);
+    document.getElementById('pensionAgeNote').textContent =
+      `${birth}년생 정상 수령 나이는 만 ${nAge}세(${birth + nAge}년)입니다. 조기 수령은 1년당 6% 감액(최대 5년), 연기는 1년당 7.2% 가산(최대 5년)입니다.`;
+    document.getElementById('pensionTable').innerHTML =
+      '<tr><th>개시 나이</th><th>연도</th><th>월 수령액</th><th>정상 대비</th></tr>' +
+      rows.map(r => `<tr class="${r.d === 0 ? 'best' : ''}"><td>만 ${r.age}세</td><td>${r.year}년</td><td class="num">${won(r.m)}</td><td>${r.d === 0 ? '정상' : (r.d < 0 ? '−' + Math.abs(r.d * 6) + '%' : '+' + (r.d * 7.2).toFixed(1) + '%')}</td></tr>`).join('');
+
+    // 현금흐름 (퇴직 ~ 정상 연금 개시 전)
+    const gapYears = Math.max(0, nAge - retireAge);
+    const bestHealth = best.v;
+    const monthlyOut = fixed + bestHealth;
+    const monthlyGap = monthlyOut - after;
+    const bridgeNeed = Math.max(0, monthlyGap) * 12 * gapYears;
+    const afterPensionGap = monthlyOut - after - pension;
+    document.getElementById('cashTable').innerHTML = `
+      <tr><th>항목</th><th>월 금액</th></tr>
+      <tr><td>고정 생활비</td><td class="num">${won(fixed)}</td></tr>
+      <tr><td>건강보험료(가장 유리한 방식)</td><td class="num">${won(bestHealth)}</td></tr>
+      <tr><td>퇴직 후 소득</td><td class="num">−${won(after)}</td></tr>
+      <tr class="best"><td>연금 전 매달 부족분</td><td class="num">${won(Math.max(0, monthlyGap))}</td></tr>
+      <tr><td>연금 개시 후 매달 부족분</td><td class="num">${won(Math.max(0, afterPensionGap))}</td></tr>`;
+    let cashMsg, cashWarn = false;
+    if (gapYears === 0) cashMsg = '퇴직 시점에 바로 정상 연금을 받을 수 있어 소득 공백이 없습니다.';
+    else if (bridgeNeed <= savings && savings - bridgeNeed < bridgeNeed * 0.2) { cashWarn = true; cashMsg = `소득 공백 ${gapYears}년 동안 약 ${man(bridgeNeed / 10000)}이 필요하고 현금성 자산은 ${man(savings / 10000)}입니다. 계산상으로는 버티지만 여유가 ${man((savings - bridgeNeed) / 10000)}뿐이라 의료비 한 번에 흔들릴 수 있습니다.`; }
+    else if (bridgeNeed <= savings) cashMsg = `소득 공백 ${gapYears}년 동안 필요한 돈은 약 ${man(bridgeNeed / 10000)}이고, 현금성 자산 ${man(savings / 10000)}으로 버틸 수 있습니다. 남는 돈은 약 ${man((savings - bridgeNeed) / 10000)}입니다.`;
+    else { cashWarn = true; cashMsg = `소득 공백 ${gapYears}년 동안 약 ${man(bridgeNeed / 10000)}이 필요한데 현금성 자산은 ${man(savings / 10000)}입니다. 약 ${man((bridgeNeed - savings) / 10000)}이 모자랍니다.`; }
+    document.getElementById('cashNote').innerHTML = `<div class="callout${cashWarn ? ' warn' : ''}">${cashMsg}</div>`;
+
+    // 결론
+    const saving36 = Math.max(0, (loc - vol) * Math.min(36, Math.max(1, gapYears * 12)));
+    let head = `건보료는 <u>${best.k}</u>가 가장 유리합니다(월 ${won(best.v)}). `;
+    if (bridgeNeed > savings) head += `연금 개시 전 자금이 약 ${man((bridgeNeed - savings) / 10000)} 모자라므로 퇴직 시점이나 지출 조정이 필요합니다. `;
+    else if (cashWarn) head += '연금 개시 전 자금은 계산상 버티지만 여유가 거의 없습니다. ';
+    else head += '연금 개시 전 자금은 현재 계획으로 충분합니다. ';
+    if (afterPensionGap > 0) { head += `연금을 받기 시작해도 매달 약 ${won(afterPensionGap)}이 부족합니다.`; cashWarn = true; }
+    const hEl = document.getElementById('headline');
+    hEl.innerHTML = head;
+    hEl.className = 'callout' + (cashWarn ? ' warn' : '');
+
+    // 할 일 3가지
+    const acts = [];
+    if (hasDep && depOk) acts.push('가족 직장가입자의 피부양자 등재 가능 여부를 공단(1577-1000)에 먼저 확인하세요. 되면 건보료가 0원입니다.');
+    else if (vol < loc) acts.push(`임의계속가입은 퇴직 후 첫 지역보험료 고지서 납부기한부터 2개월 안에 신청해야 합니다. 놓치면 매달 ${won(loc - vol)}씩 더 냅니다(36개월이면 약 ${won(saving36)}).`);
+    else acts.push('지역가입자가 더 유리하므로 임의계속가입은 신청하지 않아도 됩니다. 첫 지역보험료 고지서 금액이 이 리포트와 비슷한지만 확인하세요.');
+    if (gapYears > 0 && cashWarn) acts.push(`소득 공백 ${gapYears}년 동안 매달 ${won(Math.max(0, monthlyGap))}이 부족합니다. 고정비를 줄이거나, 조기 수령(1년당 6% 평생 감액)을 비교해 보세요. 5년 조기 수령과 정상 수령은 정상 개시 후 약 ${breakEvenYears.toFixed(1)}년(만 ${(nAge + breakEvenYears).toFixed(0)}세 무렵)에 누적액이 같아지고, 그보다 오래 받으면 정상 수령이 유리합니다.`);
+    else if (gapYears > 0) acts.push(`자금 여유가 있다면 연금 연기(1년당 7.2% 가산)도 검토해 보세요. 1년 연기 시 월 ${won(pension * 0.072)}이 평생 늘어납니다.`);
+    else acts.push('국민연금 개시 신청은 자동이 아닙니다. 수령 개시 전월까지 국민연금공단에 청구하세요.');
+    if (afterPensionGap > 0) acts.push(`연금을 받아도 매달 ${won(afterPensionGap)}이 부족합니다. 퇴직금은 IRP로 받아 연금처럼 나눠 받는 방식(퇴직소득세 감면)을 함께 비교하세요.`);
+    else acts.push('연금 개시 후에는 월 현금흐름이 플러스입니다. 남는 돈의 용도(의료비 예비자금 등)를 미리 정해 두세요.');
+    document.getElementById('actions').innerHTML = acts.map(a => `<li>${a}</li>`).join('');
+
+    document.getElementById('repTitle').textContent = (name ? name + '님의 ' : '') + '퇴직 D-365 맞춤 리포트';
+    const now = new Date();
+    document.getElementById('repDate').textContent = `작성일 ${now.getFullYear()}.${now.getMonth() + 1}.${now.getDate()} · 퇴직 예정 ${retireYear}년(만 ${retireAge}세) · 흰달의 은퇴 머니노트`;
+    const rep = document.getElementById('report');
+    rep.classList.add('show');
+    rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('makeBtn').addEventListener('click', make);
+</script>
+</body>
+</html>
