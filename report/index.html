@@ -40,12 +40,17 @@
     ol.actions { padding-left:20px; margin:6px 0 0; }
     ol.actions li { margin-bottom:8px; }
     .disclaimer { font-size:12.5px; color:var(--muted); line-height:1.6; border-top:1px solid var(--border); padding-top:10px; margin-top:14px; }
+    .lock { background:#f8fafc; border:1.5px dashed var(--navy); border-radius:12px; padding:16px; margin:6px 0 14px; }
+    .lock h2 { margin-top:0; }
+    body:not(.unlocked) #locked, body:not(.unlocked) #printBtn { display:none; }
+    body.unlocked #lockBox { display:none; }
     .proto { background:#fef2f2; border:1px dashed #ef4444; color:#991b1b; border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:14px; }
     @media print {
       body { background:#fff; padding:0; font-size:12.5px; }
       .no-print { display:none !important; }
       .card { border:none; padding:0; margin:0 0 10px; }
       #report { display:block !important; }
+      body:not(.unlocked) #report { display:none !important; }
       .section { page-break-inside:avoid; }
     }
   </style>
@@ -92,6 +97,18 @@
       <div id="depNote"></div>
     </div>
 
+    <div id="lockBox" class="section no-print-lock">
+      <div class="lock">
+        <h2>전체 리포트 열기</h2>
+        <p>3. 국민연금 언제 받을까(조기·정상·연기 수령표) · 4. 연금 개시 전 월 현금흐름과 공백기 필요 자금 · 5. 퇴직 전 해야 할 일 3가지는 이용 코드를 넣으면 바로 열리고, PDF로 저장할 수 있습니다.</p>
+        <div class="iw"><input id="codeInput" type="text" placeholder="예: WM-ABC123" autocomplete="off" /></div>
+        <button class="btn" id="unlockBtn" type="button">코드로 전체 리포트 열기</button>
+        <p class="hint" id="codeMsg"></p>
+        <p class="hint">이용 코드 신청: <span id="applyLink">신청 안내 준비 중</span> · 29,000원 · 계좌이체</p>
+      </div>
+    </div>
+
+    <div id="locked">
     <div class="section">
       <h2>3. 국민연금 언제 받을까</h2>
       <p class="hint" id="pensionAgeNote"></p>
@@ -108,11 +125,12 @@
       <h2>5. 퇴직 전 해야 할 일 3가지</h2>
       <ol class="actions" id="actions"></ol>
     </div>
+    </div>
 
     <p class="disclaimer">이 리포트는 입력값과 2026년 공개 요율(건강보험료율 7.19%, 장기요양 13.14%, 재산 부과점수당 211.5원, 재산 기본공제 1억 원, 국민연금 조기수령 연 6% 감액·연기 연 7.2% 가산)로 계산한 모의 결과입니다. 세무·법률·투자 자문이 아니며 실제 고지액과 다를 수 있습니다. 정확한 금액은 국민건강보험공단(1577-1000)과 국민연금공단(1355)에서 확인하세요.</p>
 
     <div class="no-print">
-      <button class="btn" type="button" onclick="window.print()">PDF로 저장 / 인쇄</button>
+      <button class="btn" type="button" id="printBtn" onclick="window.print()">PDF로 저장 / 인쇄</button>
       <button class="btn secondary" type="button" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">입력값 고치기</button>
     </div>
   </div>
@@ -255,6 +273,26 @@
     rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   document.getElementById('makeBtn').addEventListener('click', make);
+
+  // 이용 코드: 해시만 공개, 원문 코드는 내부 보관. 입금 확인 후 1개씩 발급.
+  const SALT = 'whitemoon-report-v1:';
+  const CODE_HASHES = new Set(["38249cc86b92c7e376362f7c369571f917f8ffd5305c11e1a85b13dad50260a5", "ab7702e91ba43559f49c50221dd67f2c254693ed195cb7d1037e93ae0dcd5745", "98cd8279cf25ea42832034dd815c9a5e12fd5b1801fea93e96839e0a288c31a0", "f26e09216ab123468df10b3a4ea8677add876fc8abf1d2ec888a85c3d3306c09", "ef69b0a27c2b8a445704a80d22ba826da7366f7d4b4bf8eec242c493c8f8126a", "01741b56019bb64f017dda66d69f886aa16c86d9b9f1cbecf99b6ca556b4591a", "968eefa7e709b157f00838f902a384388264b49c3a1b4c44ecd35bcf56198436", "6e3eced6c8697bea3651c832b2ad9c433ee2b2fc9886493616486f5d9f28801d", "bb33894b558406a4a422cdbec1358e1baaaa2b8d5c828957117e28074345c0dd", "2804b2c5c9726c2f40b4ca3ffa0fe5b75c5cfdca7e4501e6d227d3af95ac18f8", "f5fe4d61bf41353f39d51e65e5bfdabdb52dcc83c8718d51c09a8a41f6aaf81b", "8587bef616d6feb7fdc9cdc3c4b8a1d7d1d56bdc43f635029f3caa601ffa39d3", "f3a93f0857f76c1d0ef7eed4b807c3e665eb4fd71948f59677b10e4ce8c3f79a", "bfdc540ae65c005f7342e593abf716c4981c6786ec9b02394e93dd8db66b154a", "91e45208e6c299ce8ea875bebf82a25d69e5115696b95ffc892de46c934400aa", "230b9f8df1ab7848db83c1ad2aee603be0d48c6d0096d5eb9a768f5851eb7968", "734c8af67fe3783335fdc41a56ec4df142ef647dcf44b6b26c43e7d9ff4bca1f", "898b9c42824b8b1985f1efc78e2de1871d840a19905da41bf6467090c3a108fa", "139d3188b43002f23cc7e2f0c9ebd621ae5b9b61825d034589b65dba0df01f5f", "93a15c90d8ecfa26400f1a64742dc5971480e2379546c65f4fb4253659a92042", "5e0bf0ec5e3279d4c63735e0924275830f1e7221fe86e88e65506c40bba83a1e", "abc90150a661251b73c829eb211a0bf30797f32c533de4244cbb6e861ac6c794", "b18475378e249784ff8dd99124a12f82626219555edcc2ca4d89cfc22234142f", "59db30da893d25a5e4f62ee935e247f86e9059181f6ce8458de130d2fdbcb24a", "2b38e2be94c0afd2848f86f7e63e659a7872c788810f5ab382f4ec53a8929f38", "880d083f7b892760779f2a378f34b10f2f9513dfbb2afd009946bd71d8549ca7", "31790ab9985c0986a0af31dfb471e12d16f884e1367c206b2fcbdd61ca79f958", "3091e4addf1412d15a88f654f5bec147721b05e636c43fbfdb9e0660c0802509", "6eaec878f825ba0a2e1c93aa3f2b6e3302b26d9fa251f16783d954753b739f78", "f75d61e5a6a6a3cc0ebd5e4d7b8532d33b68c6651eba424f6802c914adfa2be1"]);
+  async function sha256(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  async function tryUnlock(code, silent) {
+    const c = (code || '').trim().toUpperCase();
+    if (c && CODE_HASHES.has(await sha256(SALT + c))) {
+      document.body.classList.add('unlocked');
+      try { localStorage.setItem('wmReportCode', c); } catch (e) {}
+      return true;
+    }
+    if (!silent) document.getElementById('codeMsg').textContent = '코드가 맞지 않습니다. 대문자·하이픈(-)까지 그대로 입력해 주세요.';
+    return false;
+  }
+  document.getElementById('unlockBtn').addEventListener('click', () => tryUnlock(document.getElementById('codeInput').value));
+  try { const saved = localStorage.getItem('wmReportCode'); if (saved) tryUnlock(saved, true); } catch (e) {}
 </script>
 </body>
 </html>
