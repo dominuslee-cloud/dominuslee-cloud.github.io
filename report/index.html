@@ -104,7 +104,7 @@
         <div class="iw"><input id="codeInput" type="text" placeholder="예: WM-ABC123" autocomplete="off" /></div>
         <button class="btn" id="unlockBtn" type="button">코드로 전체 리포트 열기</button>
         <p class="hint" id="codeMsg"></p>
-        <p class="hint">이용 코드 신청: <span id="applyLink">신청 안내 준비 중</span> · 29,000원 · 계좌이체</p>
+        <p class="hint">이용 코드 신청: <a id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">신청서 작성</a> (신청서에 '퇴직 리포트'라고 적어 주세요) · 29,000원 · 계좌이체</p>
       </div>
     </div>
 
@@ -291,6 +291,12 @@
     if (!silent) document.getElementById('codeMsg').textContent = '코드가 맞지 않습니다. 대문자·하이픈(-)까지 그대로 입력해 주세요.';
     return false;
   }
+  // 유입 경로 기록: ?utm_source=... 로 들어오면 신청서 링크에도 그대로 붙여 신청 시 경로 확인
+  try {
+    const q = new URLSearchParams(location.search);
+    const src = q.get('utm_source');
+    if (src) localStorage.setItem('wmUtm', [src, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('/'));
+  } catch (e) {}
   document.getElementById('unlockBtn').addEventListener('click', () => tryUnlock(document.getElementById('codeInput').value));
   try { const saved = localStorage.getItem('wmReportCode'); if (saved) tryUnlock(saved, true); } catch (e) {}
 </script>
