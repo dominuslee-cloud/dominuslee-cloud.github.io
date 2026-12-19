@@ -41,6 +41,15 @@
     .disclaimer { font-size:12.5px; color:var(--muted); line-height:1.6; border-top:1px solid var(--border); padding-top:10px; margin-top:14px; }
     .lock { background:#f8fafc; border:1.5px dashed var(--navy); border-radius:12px; padding:16px; margin:6px 0 14px; }
     .lock h2 { margin-top:0; }
+    .offer { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:14px 16px; }
+    .offer ul { margin:6px 0 0; padding-left:18px; font-size:14px; color:var(--muted); }
+    .offer .paid { border-left:3px solid var(--accent); padding-left:12px; }
+    .offer .paid b { color:var(--accent); }
+    @media (max-width:560px) { .offer { grid-template-columns:1fr; } .offer .paid { border-left:none; border-top:2px solid var(--accent); padding:10px 0 0; } }
+    .teaser { background:var(--accent-bg); border-radius:10px; padding:10px 12px; margin:8px 0 12px; font-size:15px; }
+    .teaser ul { margin:4px 0 0; padding-left:18px; }
+    .apply-btn { display:block; text-align:center; text-decoration:none; background:var(--accent); line-height:54px; padding:0; }
+    .steps { font-size:13.5px; color:var(--muted); margin:10px 0 0; padding-left:18px; }
     body:not(.unlocked) #locked, body:not(.unlocked) #printBtn { display:none; }
     body.unlocked #lockBox { display:none; }
     @media print {
@@ -58,6 +67,11 @@
   <div class="header no-print">
     <h1>퇴직 D-365 맞춤 리포트</h1>
     <p>건강보험료 · 국민연금 수령 시점 · 월 현금흐름을 한 장으로 정리합니다. 입력값은 이 브라우저 밖으로 전송되지 않습니다.</p>
+  </div>
+
+  <div class="card no-print offer">
+    <div class="offer-col"><b>무료 미리보기</b><ul><li>한 줄 결론</li><li>퇴직 후 건보료 3가지 방식 비교</li></ul></div>
+    <div class="offer-col paid"><b>전체 리포트 29,000원</b><ul><li>국민연금 조기·정상·연기 수령표</li><li>연금 받기 전 공백기에 필요한 돈</li><li>내 숫자로 뽑은 할 일 3가지 + PDF 저장</li></ul></div>
   </div>
 
   <div class="card no-print" id="form">
@@ -97,10 +111,13 @@
       <div class="lock">
         <h2>전체 리포트 열기</h2>
         <p>3. 국민연금 언제 받을까(조기·정상·연기 수령표) · 4. 연금 개시 전 월 현금흐름과 공백기 필요 자금 · 5. 퇴직 전 해야 할 일 3가지는 이용 코드를 넣으면 바로 열리고, PDF로 저장할 수 있습니다.</p>
+        <div class="teaser" id="lockTeaser"></div>
+        <a class="btn apply-btn" id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">29,000원 이용 코드 신청하기</a>
+        <ol class="steps"><li>신청서 작성(신청서에 '퇴직 리포트'라고 적어 주세요)</li><li>안내받은 계좌로 입금</li><li>입금 확인 후 이용 코드 발송 → 아래 칸에 입력하면 바로 열림</li></ol>
+        <p class="hint" style="margin-top:14px">이미 코드를 받으셨나요?</p>
         <div class="iw"><input id="codeInput" type="text" placeholder="예: WM-ABC123" autocomplete="off" /></div>
         <button class="btn" id="unlockBtn" type="button">코드로 전체 리포트 열기</button>
         <p class="hint" id="codeMsg"></p>
-        <p class="hint">이용 코드 신청: <a id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">신청서 작성</a> (신청서에 '퇴직 리포트'라고 적어 주세요) · 29,000원 · 계좌이체</p>
       </div>
     </div>
 
@@ -261,6 +278,12 @@
     if (afterPensionGap > 0) acts.push(`연금을 받아도 매달 ${won(afterPensionGap)}이 부족합니다. 퇴직금은 IRP로 받아 연금처럼 나눠 받는 방식(퇴직소득세 감면)을 함께 비교하세요.`);
     else acts.push('연금 개시 후에는 월 현금흐름이 플러스입니다. 남는 돈의 용도(의료비 예비자금 등)를 미리 정해 두세요.');
     document.getElementById('actions').innerHTML = acts.map(a => `<li>${a}</li>`).join('');
+    const teaserItems = [
+      `${birth}년생은 만 ${nAge}세(${birth + nAge}년)부터 정상 수령 — 조기·연기 7가지 경우의 월 수령액 표`,
+      gapYears > 0 ? `퇴직 후 연금까지 소득 공백 ${gapYears}년 — 이 기간에 필요한 돈과 버틸 수 있는지 판정` : '퇴직 직후 연금 개시 — 연금 개시 전후 월 현금흐름 표',
+      `입력하신 숫자로 고른 할 일 ${acts.length}가지(내 숫자 기준)`
+    ];
+    document.getElementById('lockTeaser').innerHTML = '<b>잠금 안에 준비된 내용</b><ul>' + teaserItems.map(t => `<li>${t}</li>`).join('') + '</ul>';
 
     document.getElementById('repTitle').textContent = (name ? name + '님의 ' : '') + '퇴직 D-365 맞춤 리포트';
     const now = new Date();
