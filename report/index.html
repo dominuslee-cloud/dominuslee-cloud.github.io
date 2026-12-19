@@ -113,6 +113,7 @@
       <h2>3. 국민연금 언제 받을까</h2>
       <p class="hint" id="pensionAgeNote"></p>
       <table id="pensionTable"></table>
+      <p class="hint">전제: 가입 기간 10년 이상(노령연금 수급 요건). 조기 수령은 소득이 있는 업무에 종사하지 않을 때만 받을 수 있고(월 소득이 A값을 넘으면 지급 정지), 연기는 최대 5년까지입니다.</p>
     </div>
 
     <div class="section">
@@ -201,7 +202,7 @@
     if (!hasDep) depMsg = '직장에 다니는 가족이 없어 피부양자 등재는 계산에서 뺐습니다.';
     else if (depOk) depMsg = '입력값 기준으로 피부양자 소득·재산 요건을 충족합니다. 등재가 가능하면 건보료가 0원이므로 가장 먼저 확인하세요.';
     else depMsg = `피부양자 요건 미충족 예상: ${!depIncomeOk ? '연 소득 2,000만원 초과' : ''}${!depIncomeOk && !depPropOk ? ', ' : ''}${!depPropOk ? '재산 과세표준 기준 초과(5.4억 초과 시 연 소득 1,000만원 이하 + 9억 이하 필요)' : ''}.`;
-    document.getElementById('depNote').innerHTML = `<p class="hint">${depMsg}</p>`;
+    document.getElementById('depNote').innerHTML = `<p class="hint">${depMsg}</p><p class="hint">기준: 재산은 재산세 과세표준 합계입니다. 과세표준 5.4억 초과~9억 이하는 연 소득 1,000만원 이하여야 하고, 사업소득이 있으면 원칙적으로 등재가 어렵습니다(사업자등록 없는 소액 등 좁은 예외). 부부는 두 사람 모두 요건을 충족해야 합니다.</p>`;
 
     // 국민연금
     const nAge = normalPensionAge(birth);
