@@ -1,37 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>흰달의 서점 | 전자책 모음</title>
-<meta http-equiv="refresh" content="0; url=./ebooks/">
-<link rel="canonical" href="https://dominuslee-cloud.github.io/ebooks/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>흰달 | 무료 계산기·퇴직 리포트·전자책·은퇴 머니노트</title>
+<meta name="description" content="흰달(이상훈)이 직접 만든 무료 계산기·토스 미니앱 5종, 퇴직 D-365 맞춤 리포트, 은퇴 체크리스트, 전자책·템플릿, 은퇴 머니노트 글을 한곳에 모았습니다.">
+<link rel="canonical" href="https://dominuslee-cloud.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="흰달">
+<meta property="og:title" content="흰달 | 무료 계산기·퇴직 리포트·전자책·은퇴 머니노트">
+<meta property="og:description" content="무료 계산기·토스 미니앱 5종, 퇴직 D-365 맞춤 리포트, 은퇴 체크리스트, 전자책·템플릿, 은퇴 머니노트 글을 한곳에.">
+<meta property="og:url" content="https://dominuslee-cloud.github.io/">
+<meta property="og:image" content="https://dominuslee-cloud.github.io/ebooks/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="흰달 | 무료 계산기·퇴직 리포트·전자책·은퇴 머니노트">
+<meta name="twitter:description" content="무료 계산기·토스 미니앱 5종, 퇴직 D-365 맞춤 리포트, 은퇴 체크리스트, 전자책·템플릿, 은퇴 머니노트 글을 한곳에.">
+<meta name="twitter:image" content="https://dominuslee-cloud.github.io/ebooks/assets/og.png">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="https://dominuslee-cloud.github.io/ebooks/assets/favicon.png">
 <link rel="apple-touch-icon" href="https://dominuslee-cloud.github.io/apple-touch-icon.png">
-<meta name="description" content="흰달(네오몰)이 직접 쓰고 만든 전자책 모음 페이지로 이동합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;
-       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-       background:#0f1420;color:#e9edf5;text-align:center;padding:24px}
-  .box{max-width:420px}
-  .moon{font-size:44px;line-height:1;margin-bottom:14px}
-  h1{font-size:19px;font-weight:700;margin:0 0 10px;letter-spacing:-.3px}
-  p{font-size:14px;line-height:1.6;color:#9aa6bd;margin:0 0 22px}
-  a{display:inline-block;padding:12px 22px;border-radius:10px;background:#f0c24b;color:#17202f;
-    font-weight:700;font-size:14px;text-decoration:none}
-  a:hover{background:#ffd469}
+  :root{--bg:#FAF7F2;--paper:#FFFFFF;--ink:#1F2433;--ink-2:#4A5063;--muted:#6B7080;--line:#ECE5DA;--accent:#1F3A5F;--gold:#B08A4E;--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header.hero{padding:22px 0 6px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .brand .moon{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 45%,#E9DFCC 46% 100%);box-shadow:0 0 0 1px #E2D6C0}
+  h1{font-size:24px;line-height:1.32;margin-top:6px;letter-spacing:-.01em}
+  .lead{font-size:14px;color:var(--ink-2);margin-top:6px}
+  h2.sec{font-size:13.5px;color:var(--accent);font-weight:700;margin:22px 2px 8px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 2px rgba(31,36,51,.04),0 6px 18px rgba(31,36,51,.05);transition:border-color .15s,transform .15s}
+  .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+  .card .k{display:inline-block;font-size:11px;font-weight:700;color:var(--gold);background:#FBF5EA;border:1px solid #F0E3CC;border-radius:999px;padding:1px 8px}
+  .card h3{font-size:16px;font-weight:700;margin-top:6px;line-height:1.35}
+  .card p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+  .card .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--accent)}
+  footer{margin:28px 0 36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--accent);font-weight:600}
+  footer p+p{margin-top:6px}
+  footer .hubnav{padding-bottom:9px;margin-bottom:9px;border-bottom:1px dashed var(--line);font-weight:600}
+  @media (min-width:720px){
+    header.hero{padding:44px 0 8px}
+    h1{font-size:32px}
+    .lead{font-size:15px}
+    .grid{grid-template-columns:1fr 1fr;gap:14px}
+  }
 </style>
 </head>
 <body>
-  <div class="box">
-    <div class="moon">🌙</div>
-    <h1>흰달의 서점으로 이동합니다</h1>
-    <p>잠시만 기다려 주세요. 자동으로 이동하지 않으면 아래 버튼을 눌러 주세요.</p>
-    <a href="./ebooks/">전자책 모음 보기</a>
-    <p style="margin:16px 0 0;font-size:13px"><a href="./blog/" style="background:none;padding:0;color:#f0c24b;font-weight:700;text-decoration:underline">글 목록 보기 →</a></p>
-  </div>
-  <script>window.location.replace('./ebooks/');</script>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><span class="moon" aria-hidden="true"></span>Whitemoon · 흰달</div>
+    <h1>돈이 될 만한 건 무료로 먼저 써보게 하려고, 다 여기 모아 뒀습니다</h1>
+    <p class="lead">퇴직·연금·건보료 계산기와 토스 미니앱, 퇴직 D-365 리포트, 은퇴 체크리스트, 전자책·템플릿, 매일 쓰는 은퇴 머니노트 글까지.</p>
+  </header>
+
+  <main>
+    <h2 class="sec">무료로 바로 써보기</h2>
+    <div class="grid">
+      <a class="card" href="/apps/">
+        <span class="k">토스 미니앱 5종 · 무료</span>
+        <h3>무료 계산기·운세 5가지</h3>
+        <p>퇴사 버티기·퇴직 건보료·실업급여 계산기, 2027 만세력·띠별 운세. 토스 앱에서 설치 없이 바로 열립니다.</p>
+        <span class="go">5가지 보기 →</span>
+      </a>
+      <a class="card" href="/report/">
+        <span class="k">무료 미리보기 · 전체 29,000원</span>
+        <h3>퇴직 D-365 맞춤 리포트</h3>
+        <p>내 월급·재산·국민연금을 넣으면 건보료 3가지 방식 비교가 무료로 열립니다. 국민연금 수령표·공백기 자금·할 일 3가지는 전체 리포트.</p>
+        <span class="go">무료 미리보기 →</span>
+      </a>
+      <a class="card" href="/calc/">
+        <span class="k">계산기 · 무료</span>
+        <h3>퇴직 후 건강보험료 계산기</h3>
+        <p>임의계속가입과 지역가입 예상 보험료를 2026년 요율로 10초 만에 비교합니다.</p>
+        <span class="go">계산해 보기 →</span>
+      </a>
+      <a class="card" href="/checklist/">
+        <span class="k">무료 PDF · A4 8쪽</span>
+        <h3>은퇴 첫 1년 필수 체크리스트</h3>
+        <p>연금·건보료·실업급여·세무에서 퇴직자가 실제로 놓치는 12가지. 로그인 없이 바로 받습니다.</p>
+        <span class="go">PDF 받기 →</span>
+      </a>
+      <a class="card" href="/blog/">
+        <span class="k">글 목록 · 40편</span>
+        <h3>흰달의 은퇴 머니노트</h3>
+        <p>연금·세금·건보료·건강관리 실무 글을 최신순으로 모았습니다. 매일 아침 한 편씩 올립니다.</p>
+        <span class="go">글 읽기 →</span>
+      </a>
+    </div>
+
+    <h2 class="sec">전자책·템플릿·외주</h2>
+    <div class="grid">
+      <a class="card" href="/ebooks/">
+        <span class="k">전자책 · 엑셀 템플릿</span>
+        <h3>흰달 서점 — 전자책·템플릿 모음</h3>
+        <p>크몽·검로드·리디·알라딘에서 파는 전자책과 엑셀 템플릿을 한곳에서 판매처별로 볼 수 있습니다.</p>
+        <span class="go">서점 보기 →</span>
+      </a>
+      <a class="card" href="https://kmong.com/gig/944521" target="_blank" rel="noopener">
+        <span class="k">크몽 · 업무 자동화 외주</span>
+        <h3>소상공인 구글시트/Apps Script 업무 자동화</h3>
+        <p>매출·재고·정산표를 입력만 하면 자동 집계되는 시트로. 수식 오류 수정 50,000원부터, 맞춤 대시보드·자동화까지.</p>
+        <span class="go">크몽에서 보기 →</span>
+      </a>
+      <a class="card" href="/consult/">
+        <span class="k">비대면 · 49,000원</span>
+        <h3>비대면 맞춤 세팅 진단 리포트</h3>
+        <p>블로그·스마트스토어·전자책·AI 세팅에서 막힌 지점을 채널 주소와 고민만으로 진단해 48시간 안에 정리해 드립니다.</p>
+        <span class="go">진단 안내 보기 →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p class="hubnav"><a href="/apps/">무료 계산기·운세</a> · <a href="/ebooks/">전자책·템플릿</a> · <a href="/report/">퇴직 D-365 리포트</a> · <a href="/blog/">돈 되는 블로그</a> · <a href="https://kmong.com/gig/944521" target="_blank" rel="noopener">업무 자동화 외주 #944521</a></p>
+    <p>© 흰달 (Whitemoon)</p>
+  </footer>
+</div>
+<script>
+  // 프로필·스레드에서 ?utm_source=threads 로 들어오면 허브 안의 링크에도 그대로 넘겨 준다
+  try {
+    const q = new URLSearchParams(location.search);
+    const src = q.get('utm_source');
+    if (src) {
+      const add = 'utm_source=' + encodeURIComponent(src) + (q.get('utm_medium') ? '&utm_medium=' + encodeURIComponent(q.get('utm_medium')) : '') + (q.get('utm_campaign') ? '&utm_campaign=' + encodeURIComponent(q.get('utm_campaign')) : '');
+      document.querySelectorAll('a[href^="/"]').forEach(a => { a.href = a.href + (a.href.includes('?') ? '&' : '?') + add; });
+    }
+  } catch (e) {}
+</script>
 </body>
 </html>

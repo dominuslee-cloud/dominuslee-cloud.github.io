@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>퇴직 D-365 맞춤 리포트 | 흰달</title>
+  <meta name="description" content="퇴직 전 월급·재산·국민연금을 넣으면 퇴직 후 건보료 3가지 방식, 국민연금 수령 시점, 연금 전 현금흐름과 할 일 3가지를 한 장으로 정리합니다. 무료 미리보기, 전체 리포트 29,000원." />
+  <link rel="canonical" href="https://dominuslee-cloud.github.io/report/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="흰달" />
+  <meta property="og:title" content="퇴직 D-365 맞춤 리포트 | 흰달" />
+  <meta property="og:description" content="퇴직 후 건보료 3가지 방식 비교는 무료로, 국민연금 수령표·공백기 필요 자금·할 일 3가지는 전체 리포트 29,000원." />
+  <meta property="og:url" content="https://dominuslee-cloud.github.io/report/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="퇴직 D-365 맞춤 리포트 | 흰달" />
+  <meta name="twitter:description" content="퇴직 후 건보료·국민연금 수령 시점·현금흐름을 내 숫자로. 무료 미리보기부터." />
+  <meta name="theme-color" content="#1e3a5f" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <style>
     :root { --navy:#1e3a5f; --bg:#f4f6f9; --card:#fff; --border:#d8e0ea; --text:#1c2430; --muted:#526071; --accent:#0f766e; --accent-bg:#ecfdf5; --warn:#92400e; --warn-bg:#fffbeb; }
@@ -52,6 +64,9 @@
     .steps { font-size:13.5px; color:var(--muted); margin:10px 0 0; padding-left:18px; }
     body:not(.unlocked) #locked, body:not(.unlocked) #printBtn { display:none; }
     body.unlocked #lockBox { display:none; }
+    footer.sitefoot { margin:28px 0 36px; padding-top:14px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); line-height:1.7; }
+    footer.sitefoot a { color:var(--navy); font-weight:600; text-decoration:none; }
+    footer.sitefoot .hubnav { padding-bottom:9px; margin-bottom:9px; border-bottom:1px dashed var(--border); font-weight:600; }
     @media print {
       body { background:#fff; padding:0; font-size:12.5px; }
       .no-print { display:none !important; }
@@ -113,7 +128,7 @@
         <p>3. 국민연금 언제 받을까(조기·정상·연기 수령표) · 4. 연금 개시 전 월 현금흐름과 공백기 필요 자금 · 5. 퇴직 전 해야 할 일 3가지는 이용 코드를 넣으면 바로 열리고, PDF로 저장할 수 있습니다.</p>
         <div class="teaser" id="lockTeaser"></div>
         <a class="btn apply-btn" id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">29,000원 이용 코드 신청하기</a>
-        <ol class="steps"><li>신청서 작성(신청서에 '퇴직 리포트'라고 적어 주세요)</li><li>안내받은 계좌로 입금</li><li>입금 확인 후 이용 코드 발송 → 아래 칸에 입력하면 바로 열림</li></ol>
+        <ol class="steps"><li>신청서 작성 — 신청 상품에서 '퇴직 D-365 맞춤 리포트 29,000원'을 골라 주세요</li><li>안내받은 계좌로 입금</li><li>입금 확인 후 이용 코드 발송 → 아래 칸에 입력하면 바로 열림</li></ol>
         <p class="hint" style="margin-top:14px">이미 코드를 받으셨나요?</p>
         <div class="iw"><input id="codeInput" type="text" placeholder="예: WM-ABC123" autocomplete="off" /></div>
         <button class="btn" id="unlockBtn" type="button">코드로 전체 리포트 열기</button>
@@ -148,6 +163,11 @@
       <button class="btn secondary" type="button" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">입력값 고치기</button>
     </div>
   </div>
+
+  <footer class="sitefoot no-print">
+    <p class="hubnav"><a href="/apps/">무료 계산기·운세</a> · <a href="/ebooks/">전자책·템플릿</a> · <a href="/report/">퇴직 D-365 리포트</a> · <a href="/blog/">돈 되는 블로그</a> · <a href="https://kmong.com/gig/944521" target="_blank" rel="noopener">업무 자동화 외주 #944521</a></p>
+    <p>© 흰달 (Whitemoon)</p>
+  </footer>
 </div>
 
 <script>
@@ -311,11 +331,22 @@
     if (!silent) document.getElementById('codeMsg').textContent = '코드가 맞지 않습니다. 대문자·하이픈(-)까지 그대로 입력해 주세요.';
     return false;
   }
-  // 유입 경로 기록: ?utm_source=... 로 들어오면 신청서 링크에도 그대로 붙여 신청 시 경로 확인
+  // 유입 경로 기록 + 신청서 자동 선택(신청 상품=퇴직 리포트, 유입 경로=스레드/토스 미니앱)
+  const FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform';
+  const SRC_LABEL = { threads: '스레드', apps: '토스 미니앱' };
+  function setApplyPrefill(src) {
+    const a = document.getElementById('applyLink');
+    if (!a) return;
+    let url = FORM_BASE + '?usp=pp_url&entry.466454555=' + encodeURIComponent('퇴직 D-365 맞춤 리포트 29,000원');
+    if (SRC_LABEL[src]) url += '&entry.966433572=' + encodeURIComponent(SRC_LABEL[src]);
+    a.href = url;
+  }
   try {
     const q = new URLSearchParams(location.search);
     const src = q.get('utm_source');
     if (src) localStorage.setItem('wmUtm', [src, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('/'));
+    const savedSrc = (localStorage.getItem('wmUtm') || '').split('/')[0];
+    setApplyPrefill(savedSrc || src || '');
   } catch (e) {}
   document.getElementById('unlockBtn').addEventListener('click', () => tryUnlock(document.getElementById('codeInput').value));
   try { const saved = localStorage.getItem('wmReportCode'); if (saved) tryUnlock(saved, true); } catch (e) {}
