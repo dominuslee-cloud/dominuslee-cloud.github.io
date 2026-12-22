@@ -61,7 +61,14 @@
     .teaser { background:var(--accent-bg); border-radius:10px; padding:10px 12px; margin:8px 0 12px; font-size:15px; }
     .teaser ul { margin:4px 0 0; padding-left:18px; }
     .apply-btn { display:block; text-align:center; text-decoration:none; background:var(--accent); line-height:54px; padding:0; }
+    .apply-btn.secondary { background:#fff; color:var(--navy); border:1.5px solid var(--navy); line-height:50px; }
+    .cta-note { font-size:13px; color:var(--muted); margin:8px 0 0; }
+    .alt-apply { margin-top:14px; border-top:1px dashed var(--border); padding-top:10px; }
+    .alt-apply summary { cursor:pointer; font-size:14.5px; font-weight:700; color:var(--navy); padding:4px 0; }
+    .alt-apply[open] summary { margin-bottom:8px; }
     .steps { font-size:13.5px; color:var(--muted); margin:10px 0 0; padding-left:18px; }
+    .diag-card p { margin:0 0 8px; font-size:15px; }
+    .diag-card .cta-note { margin:8px 0 0; }
     body:not(.unlocked) #locked, body:not(.unlocked) #printBtn { display:none; }
     body.unlocked #lockBox { display:none; }
     footer.sitefoot { margin:28px 0 36px; padding-top:14px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); line-height:1.7; }
@@ -125,10 +132,15 @@
     <div id="lockBox" class="section no-print-lock">
       <div class="lock">
         <h2>전체 리포트 열기</h2>
-        <p>3. 국민연금 언제 받을까(조기·정상·연기 수령표) · 4. 연금 개시 전 월 현금흐름과 공백기 필요 자금 · 5. 퇴직 전 해야 할 일 3가지는 이용 코드를 넣으면 바로 열리고, PDF로 저장할 수 있습니다.</p>
+        <p>3. 국민연금 언제 받을까(조기·정상·연기 수령표) · 4. 연금 개시 전 월 현금흐름과 공백기 필요 자금 · 5. 퇴직 전 해야 할 일 3가지는 아래에서 신청하시면 확인할 수 있습니다. 래피드 카드결제로 신청하면 영업일 기준 서면 리포트를 이메일로 보내드리고, 계좌이체(이용 코드)로 신청하면 코드를 넣어 이 화면에서 바로 열고 PDF로 저장할 수 있습니다.</p>
         <div class="teaser" id="lockTeaser"></div>
-        <a class="btn apply-btn" id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">29,000원 이용 코드 신청하기</a>
-        <ol class="steps"><li>신청서 작성 — 신청 상품에서 '퇴직 D-365 맞춤 리포트 29,000원'을 골라 주세요</li><li>안내받은 계좌로 입금</li><li>입금 확인 후 이용 코드 발송 → 아래 칸에 입력하면 바로 열림</li></ol>
+        <a class="btn apply-btn" id="latpeedReportLink" href="https://www.latpeed.com/products/G4ytJ" target="_blank" rel="noopener">래피드에서 바로 신청 · 카드결제 29,000원 →</a>
+        <p class="cta-note">래피드에서 결제하시면 주문 입력란에 <b>퇴직 예정 시기</b>와 <b>가장 막힌 질문</b>을 남기게 되어 있고, 영업일 기준으로 서면 리포트를 회신 이메일로 보내드립니다. 화상·전화 없이 이메일로만 진행합니다.</p>
+        <details class="alt-apply">
+          <summary>계좌이체로 신청하기 (구글폼 신청서 · 이용 코드 발송)</summary>
+          <a class="btn apply-btn secondary" id="applyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">29,000원 이용 코드 신청서 작성하기</a>
+          <ol class="steps"><li>신청서 작성 — 신청 상품에서 '퇴직 D-365 맞춤 리포트 29,000원'을 골라 주세요</li><li>안내받은 계좌로 입금</li><li>입금 확인 후 이용 코드 발송 → 아래 칸에 입력하면 바로 열림</li></ol>
+        </details>
         <p class="hint" style="margin-top:14px">이미 코드를 받으셨나요?</p>
         <div class="iw"><input id="codeInput" type="text" placeholder="예: WM-ABC123" autocomplete="off" /></div>
         <button class="btn" id="unlockBtn" type="button">코드로 전체 리포트 열기</button>
@@ -162,6 +174,13 @@
       <button class="btn" type="button" id="printBtn" onclick="window.print()">PDF로 저장 / 인쇄</button>
       <button class="btn secondary" type="button" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">입력값 고치기</button>
     </div>
+  </div>
+
+  <div class="card no-print diag-card" id="diagnosis">
+    <h2>블로그·스토어·SNS 비대면 진단 · 49,000원</h2>
+    <p>퇴직 준비와 함께 블로그·스마트스토어·SNS 세팅이 막혀 있다면, 60분 화상 대신 서면 진단 리포트로 정리해 드립니다. 채널 주소와 고민만 보내주시면 됩니다.</p>
+    <p class="hint" style="margin:0 0 8px">현재 상태 실측 · 우선 개선 5가지 · 실행 체크리스트 — 영업일 기준 이메일 발송. 세무·법률·투자 자문이 아니며 매출을 보장하지 않습니다.</p>
+    <a class="btn apply-btn" id="latpeedDiagnosisLink" href="https://www.latpeed.com/products/GwF7w" target="_blank" rel="noopener">비대면 진단 신청 · 카드결제 49,000원 →</a>
   </div>
 
   <footer class="sitefoot no-print">
