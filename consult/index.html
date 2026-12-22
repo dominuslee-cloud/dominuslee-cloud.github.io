@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>비대면 맞춤 세팅 진단 리포트 (파일럿) | 흰달</title>
-<meta name="description" content="블로그·스마트스토어·전자책·AI 세팅에서 막힌 지점을 채널 주소와 고민만으로 진단해, 48시간 안에 맞춤 세팅 진단표(PDF)와 2주 실행 체크리스트로 정리해 드립니다. 약속 없이 메일로만 진행하는 비대면 리포트, 파일럿 1회 49,000원.">
+<title>블로그·스토어·SNS 비대면 진단 · 49,000원 | 흰달</title>
+<meta name="description" content="블로그·스마트스토어·SNS 세팅에서 막힌 지점을 채널 주소와 고민만으로 실측해, 이메일 서면 진단 리포트(PDF)로 정리해 드립니다. 현재 상태 실측 → 막힌 지점 → 우선 개선 5가지 → 실행 체크리스트. 영업일 기준 이메일 회신, 래피드 카드결제 49,000원.">
 <meta name="author" content="흰달">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="흰달">
-<meta property="og:title" content="비대면 맞춤 세팅 진단 리포트 (파일럿)">
-<meta property="og:description" content="혼자 붙잡고 있던 블로그·스토어·전자책·AI 세팅, 채널 주소만 보내주시면 진단 리포트로 순서를 잡아 드립니다. 파일럿 1회 49,000원.">
+<meta property="og:title" content="블로그·스토어·SNS 비대면 진단 · 49,000원">
+<meta property="og:description" content="60분 화상 대신 채널 주소와 고민만 보내주시면, 현재 상태 실측부터 우선 개선 5가지·실행 체크리스트까지 서면 진단 리포트(PDF)로 정리해 드립니다. 49,000원.">
 <meta property="og:url" content="https://dominuslee-cloud.github.io/consult/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="비대면 맞춤 세팅 진단 리포트 (파일럿)">
-<meta name="twitter:description" content="혼자 붙잡고 있던 블로그·스토어·전자책·AI 세팅, 채널 주소만 보내주시면 진단 리포트로 순서를 잡아 드립니다. 파일럿 1회 49,000원.">
+<meta name="twitter:title" content="블로그·스토어·SNS 비대면 진단 · 49,000원">
+<meta name="twitter:description" content="60분 화상 대신 채널 주소와 고민만 보내주시면, 현재 상태 실측부터 우선 개선 5가지·실행 체크리스트까지 서면 진단 리포트(PDF)로 정리해 드립니다. 49,000원.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="/ebooks/assets/favicon.png">
@@ -53,11 +53,17 @@
   .apply .price-label{font-size:12.5px;font-weight:700;color:var(--gold)}
   .apply .price-now{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
   .apply .price-note{font-size:12.5px;color:var(--muted);margin-top:4px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 18px;margin-top:14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:700;text-decoration:none;transition:background .15s}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 18px;margin-top:14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:700;text-align:center;text-decoration:none;line-height:1.3;transition:background .15s}
   .btn:hover,.btn:focus-visible{background:#152a46}
   .btn:focus-visible{outline:3px solid #C9D6E8;outline-offset:2px}
   .btn .small{font-weight:500;font-size:13px;opacity:.85}
+  .btn.secondary{background:var(--paper);color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.secondary:hover,.btn.secondary:focus-visible{background:var(--soft)}
   .btn-note{margin-top:9px;font-size:12.5px;color:var(--muted);text-align:center}
+  .alt-apply{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .alt-apply summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);padding:4px 0}
+  .alt-apply[open] summary{margin-bottom:8px}
+  .alt-apply .btn-note{text-align:left}
 
   section{margin-top:34px}
   h2{font-size:17px;font-weight:700;color:var(--accent);letter-spacing:-.005em}
@@ -126,6 +132,7 @@
     .apply{margin-top:26px;padding:22px 24px}
     .btn{width:auto;display:inline-flex;min-height:56px;padding:14px 30px;font-size:17px}
     .btn-note{text-align:left;margin-top:12px}
+    .alt-apply .btn{min-height:52px;padding:12px 24px;font-size:15px}
     section{margin-top:52px}
     h2{font-size:21px}
     ul.check{grid-template-columns:1fr 1fr}
@@ -143,26 +150,33 @@
 
   <header class="hero">
     <div class="brand"><span class="moon" aria-hidden="true"></span>Whitemoon · 흰달</div>
-    <p class="kicker">비대면 진단 리포트 · 파일럿 모집</p>
+    <p class="kicker">블로그·스토어·SNS 비대면 진단 · 49,000원</p>
     <h1>혼자 붙잡고 있던 세팅,<br>진단 리포트 한 장으로 순서를 잡습니다</h1>
-    <p class="lead">블로그·스마트스토어·전자책·AI 도구까지 손대다 멈춘 4050 1인 사업자·예비 퇴직자를 위해, 채널 주소와 고민만 받아 막힌 지점과 다음 순서를 정리한 진단 리포트를 보내드립니다. 시간을 맞출 필요 없이 메일로만 오갑니다.</p>
+    <p class="lead">블로그·스마트스토어·SNS·전자책을 시작하다 멈춘 4050 1인 사업자·예비 퇴직자를 위해, 보내주신 채널 주소와 고민만으로 현재 상태를 실측해 막힌 지점과 우선 개선 5가지, 실행 체크리스트를 서면 진단 리포트(PDF)로 정리해 드립니다. 60분 화상 대신 이메일로만 오갑니다.</p>
     <div class="meta-row">
-      <span class="pill">비대면 · 메일로 진행</span>
-      <span class="pill">입금 확인 후 48시간 내 리포트</span>
-      <span class="pill">맞춤 진단표 PDF + 2주 체크리스트</span>
-      <span class="pill">파일럿 소수 인원</span>
+      <span class="pill">비대면 · 이메일 서면 진단</span>
+      <span class="pill">영업일 기준 이메일 회신</span>
+      <span class="pill">현재 상태 실측 → 우선 개선 5가지 → 실행 체크리스트</span>
+      <span class="pill">PDF 리포트</span>
     </div>
 
     <div class="apply">
       <div class="price-row">
-        <span class="price-label">파일럿 1회</span>
+        <span class="price-label">비대면 진단 1회</span>
         <span class="price-now">49,000원</span>
       </div>
-      <p class="price-note">맞춤 세팅 진단표(PDF) + 2주 실행 우선순위 3가지 체크리스트 · 계좌이체(현금영수증·세금계산서 발행 가능)</p>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">
-        신청서 작성하기 <span class="small">(2분)</span>
+      <p class="price-note">이메일 서면 진단 리포트(PDF) · 현재 상태 실측 · 우선 개선 5가지 · 실행 체크리스트 · 래피드 카드결제</p>
+      <a class="btn" href="https://www.latpeed.com/products/GwF7w" target="_blank" rel="noopener">
+        비대면 진단 신청 · 카드결제 49,000원 →
       </a>
-      <p class="btn-note">신청서를 확인한 뒤 하루 안에 계좌이체 안내 메일을 보내드립니다.</p>
+      <p class="btn-note">래피드에서 결제하고 주문 입력란에 이름·회신 이메일·채널 주소·고민을 남겨 주시면, 영업일 기준으로 회신 이메일로 리포트를 보내드립니다.</p>
+      <details class="alt-apply">
+        <summary>계좌이체로 신청하기 (구글폼 신청서)</summary>
+        <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">
+          계좌이체 신청서 작성하기 <span class="small">(2분)</span>
+        </a>
+        <p class="btn-note">신청서를 확인한 뒤 하루 안에 계좌이체 안내 메일을 보내드립니다. 입금 확인 후 영업일 기준으로 리포트를 발송하며, 현금영수증·세금계산서가 필요하면 문의로 알려 주세요.</p>
+      </details>
     </div>
   </header>
 
@@ -170,76 +184,79 @@
     <h2 id="s1">이런 상태라면 도움이 됩니다</h2>
     <p class="h2sub">잘하고 있는지보다, 지금 어디서 멈췄는지를 먼저 봅니다</p>
     <ul class="check">
-      <li>블로그·스마트스토어·전자책 중 하나를 시작했는데 <b>첫 단추에서 멈춘</b> 분</li>
+      <li>블로그·스마트스토어·SNS·전자책 중 하나를 시작했는데 <b>첫 단추에서 멈춘</b> 분</li>
       <li>AI를 써보고는 싶은데 <b>내 업무 어디에 붙여야 시간이 줄어드는지</b> 감이 안 잡히는 분</li>
       <li>도구와 계정은 이것저것 만들어 두었는데 <b>운영 흐름이 정리되지 않은</b> 분</li>
       <li>퇴직을 앞두고 뭘 준비해야 할지 <b>우선순위부터</b> 정하고 싶은 분</li>
+      <li>60분 화상 통화 시간을 맞추기 어렵고, <b>문서로 결과를 받고 싶은</b> 분</li>
     </ul>
   </section>
 
   <section aria-labelledby="s2">
     <h2 id="s2">진단은 이렇게 진행됩니다</h2>
-    <p class="h2sub">시간을 맞출 필요 없이, 신청서와 메일로만 오갑니다</p>
+    <p class="h2sub">60분 화상 대신, 주소를 직접 실측해 이메일 서면 리포트로 드립니다</p>
     <ol class="steps">
       <li>
         <div class="time">STEP 1 · 신청</div>
-        <h3>신청서로 채널 주소와 막힌 지점 제출</h3>
-        <p>진단받을 블로그·스토어·SNS 주소와 가장 답답한 지점 1~2줄을 적어 보냅니다. 아직 주소가 없으면 '준비 중'이라고 적으셔도 됩니다.</p>
+        <h3>래피드 결제 후 주문 입력란에 정보 남기기</h3>
+        <p>래피드에서 카드결제로 신청하고, 주문 입력란에 이름(또는 닉네임)·회신 이메일·진단받을 채널 주소·가장 고민되는 점을 적어 주세요. 아직 주소가 없으면 '준비 중'이라고 적으셔도 됩니다.</p>
       </li>
       <li>
-        <div class="time">STEP 2 · 하루 안</div>
-        <h3>접수와 계좌이체 안내</h3>
-        <p>신청서를 확인한 뒤 하루 안에 계좌이체 안내 메일을 보내드립니다. 계좌번호는 메일에만 담아 개별로 알려드리고, 따로 시간을 맞추지 않습니다.</p>
+        <div class="time">STEP 2 · 실측</div>
+        <h3>보내주신 주소를 직접 확인</h3>
+        <p>보내주신 주소를 직접 열어 기본 설정, 검색 노출, 상품·글 구성, 프로필·링크 동선을 확인하고 지금 바로 유입·매출에 걸림돌이 되는 부분을 정리합니다.</p>
       </li>
       <li>
-        <div class="time">STEP 3 · 입금 확인 후 48시간 이내</div>
-        <h3>진단 리포트(PDF)와 2주 체크리스트 발송</h3>
-        <p>입금이 확인되면 보내주신 주소를 직접 살펴보고, 맞춤 세팅 진단표(PDF)와 2주 우선순위 3가지 체크리스트를 정리해 메일로 보내드립니다. 현금영수증·세금계산서도 발행해 드립니다.</p>
+        <div class="time">STEP 3 · 영업일 기준</div>
+        <h3>서면 진단 리포트(PDF) 이메일 발송</h3>
+        <p>현재 상태 실측 요약, 우선 개선 5가지, 실행 체크리스트를 서면 진단 리포트(PDF 또는 문서 파일)로 작성해 회신 이메일로 보내드립니다.</p>
       </li>
       <li>
         <div class="time">STEP 4 · 리포트 수령 후</div>
-        <h3>짧은 질문 1회 메일 응대</h3>
-        <p>리포트를 읽고 생긴 짧은 질문은 메일로 한 번까지 받아 드립니다. 다음에 어디서 막힐지 미리 짚어 드립니다.</p>
+        <h3>짧은 질문 1회 이메일 답변</h3>
+        <p>리포트를 읽고 생긴 짧은 질문은 이메일로 한 번까지 답변드립니다. 다음에 어디서 막힐지 미리 짚어 드립니다.</p>
       </li>
     </ol>
-    <div class="note-box"><b>따로 만나거나 전화할 필요는 없습니다.</b> 신청서에 적어 주신 주소와 내용만으로 진단하고, 결과는 문서로 남겨 드립니다. 준비물은 진단받을 채널 주소 하나면 충분합니다.</div>
+    <div class="note-box"><b>따로 만나거나 전화할 필요는 없습니다.</b> 화상 통화·전화 상담은 포함되지 않고, 보내주신 주소와 내용만으로 진단해 결과는 문서로 남겨 드립니다. 준비물은 진단받을 채널 주소 하나면 충분합니다.</div>
   </section>
 
   <section aria-labelledby="s3">
     <h2 id="s3">가져가시는 것</h2>
-    <p class="h2sub">메일로 받으시는 진단 리포트의 구성</p>
+    <p class="h2sub">이메일로 받으시는 서면 진단 리포트(PDF)의 구성</p>
     <ul class="inside">
       <li>
-        <h3><span>01</span>맞춤 세팅 진단표 (PDF)</h3>
-        <p>지금 상태와 막힌 지점, 고칠 순서를 표로 정리한 리포트. 무엇을 어떤 순서로 손대야 하는지 도구 이름과 함께 적어 드립니다.</p>
+        <h3><span>01</span>현재 상태 실측 요약</h3>
+        <p>보내주신 주소를 직접 열어 기본 설정, 검색 노출, 상품·글 구성, 프로필·링크 동선을 확인한 결과를 표로 정리합니다.</p>
       </li>
       <li>
-        <h3><span>02</span>2주 실행 우선순위 3가지</h3>
-        <p>다 하려고 벌여놓으면 다시 멈춥니다. 2주 안에 끝낼 수 있는 3개만 체크리스트로 남겨 드립니다.</p>
+        <h3><span>02</span>막힌 지점 정리</h3>
+        <p>지금 바로 유입·매출에 걸림돌이 되는 부분을 찾아 드립니다.</p>
       </li>
       <li>
-        <h3><span>03</span>지금 쓰는 도구 정리</h3>
-        <p>계정과 도구를 늘리는 대신, 이미 있는 것 중에서 남길 것과 버릴 것을 정합니다.</p>
+        <h3><span>03</span>우선 개선 5가지</h3>
+        <p>손이 적게 들고 효과가 먼저 나오는 순서로 5가지를 뽑아 드립니다. 무엇을 어떤 순서로 손대야 하는지 도구 이름과 함께 적어 드립니다.</p>
       </li>
       <li>
-        <h3><span>04</span>리포트 이후 질문 1회</h3>
-        <p>리포트를 받고 생기는 짧은 질문은 메일로 한 번까지 받아 드립니다.</p>
+        <h3><span>04</span>실행 체크리스트</h3>
+        <p>각 개선 항목을 어떤 순서로, 무엇을 확인하며 진행할지 체크리스트로 남겨 드립니다.</p>
       </li>
     </ul>
+    <div class="note-box">리포트를 읽고 생긴 짧은 질문은 이메일로 한 번까지 답변드립니다.</div>
   </section>
 
   <section aria-labelledby="s4">
     <h2 id="s4">신청과 진행</h2>
-    <p class="h2sub">결제는 계좌이체로, 접수 안내를 받으신 뒤에 진행합니다</p>
+    <p class="h2sub">래피드 카드결제로 바로 신청합니다 · 계좌이체는 접이식 보조 옵션</p>
     <div class="flow">
       <ol>
-        <li><span class="n">1</span><span>신청서에 이름, 연락받을 곳, 진단받을 채널 주소, 막힌 지점을 적어 보냅니다.</span></li>
-        <li><span class="n">2</span><span>신청서를 확인한 뒤 하루 안에 계좌이체 안내 메일을 보내드립니다.</span></li>
-        <li><span class="n">3</span><span>입금 확인 후 48시간 이내에 진단 리포트(PDF)와 2주 우선순위 3가지 체크리스트를 보내드립니다(현금영수증·세금계산서 발행 가능).</span></li>
-        <li><span class="n">4</span><span>리포트를 받으신 뒤 생긴 짧은 질문은 메일로 한 번까지 응대합니다.</span></li>
+        <li><span class="n">1</span><span>래피드 상품 페이지에서 카드결제로 신청하고, 주문 입력란에 이름·회신 이메일·채널 주소·고민을 남깁니다.</span></li>
+        <li><span class="n">2</span><span>보내주신 주소를 직접 확인해 서면 진단 리포트를 작성합니다.</span></li>
+        <li><span class="n">3</span><span>영업일 기준으로 회신 이메일로 리포트를 발송합니다.</span></li>
+        <li><span class="n">4</span><span>리포트를 읽고 생긴 짧은 질문은 이메일로 한 번까지 답변드립니다.</span></li>
       </ol>
     </div>
-    <p class="setnote"><span>금액은 파일럿 1회 49,000원이고, 결제는 계좌이체입니다. 계좌번호는 페이지에 올리지 않고 접수 안내 메일로 개별 안내드립니다.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSetkTJi-k4MtJAppK1C-95XKHwlZfnVr-w1rpPXbQ8nfzoXIg/viewform" target="_blank" rel="noopener">신청서 작성 →</a></p>
+    <p class="setnote"><span>금액은 1회 49,000원이며, 래피드 카드결제로 바로 신청합니다. 계좌이체·구글폼 신청은 페이지 위 '계좌이체로 신청하기' 메뉴에서 안내합니다.</span><a href="https://www.latpeed.com/products/GwF7w" target="_blank" rel="noopener">래피드에서 신청 →</a></p>
+    <p class="setnote"><span>현금영수증·세금계산서가 필요하시면 래피드 상품 문의 또는 neomallkorea@gmail.com 으로 알려 주세요.</span></p>
   </section>
 
   <section aria-labelledby="s5">
@@ -247,11 +264,11 @@
     <div class="faq">
       <div class="faq-item">
         <p class="faq-q">Q. 따로 만나거나 통화해야 하나요?</p>
-        <p class="faq-a">아니요. 비대면으로 진행합니다. 신청서에 적어 주신 채널 주소와 고민만으로 진단하고, 결과는 PDF 리포트로 보내드립니다.</p>
+        <p class="faq-a">아니요. 60분 화상 통화·전화 상담 대신 이메일 서면 진단으로 진행합니다. 신청 시 보내주신 채널 주소와 고민만으로 실측하고, 결과는 PDF 리포트로 회신 이메일로 보내드립니다.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Q. 결제는 어떻게 하나요?</p>
-        <p class="faq-a">신청서를 확인한 뒤 하루 안에 계좌이체 안내 메일을 보내드리며, 입금 확인 후 48시간 이내에 리포트를 발송합니다. 현금영수증·세금계산서 발행도 가능합니다.</p>
+        <p class="faq-a">래피드 상품 페이지에서 카드결제로 49,000원을 결제하고, 주문 입력란에 이름(또는 닉네임)·회신 이메일·채널 주소·고민을 남겨 주시면 됩니다. 계좌이체를 원하시면 페이지 위 '계좌이체로 신청하기' 메뉴의 구글폼 신청서를 이용하실 수 있습니다.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Q. IT나 AI를 잘 몰라도 신청할 수 있나요?</p>
@@ -267,11 +284,15 @@
       </div>
       <div class="faq-item">
         <p class="faq-q">Q. 환불은 어떻게 되나요?</p>
-        <p class="faq-a">리포트 분석 착수 전까지는 전액 환불이 가능하며, 진단 리포트가 발송된 이후에는 디지털·맞춤 분석 특성상 환불이 어렵습니다.</p>
+        <p class="faq-a">래피드 정책상 구매 후 3일 이내 취소할 수 있습니다. 진단·분석 착수 전에는 전액 취소가 가능하며, 리포트 작성·발송이 시작된 뒤에는 맞춤 분석 특성상 환불이 어려울 수 있습니다.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Q. 어떤 내용을 준비하면 되나요?</p>
-        <p class="faq-a">진단받을 블로그·스토어·SNS 주소와 지금 가장 답답한 지점 1~2줄이면 충분합니다. 아직 주소가 없으면 '준비 중'이라고 적어 주세요.</p>
+        <p class="faq-a">진단받을 블로그·스토어·SNS 주소와 지금 가장 답답한 지점 1~2줄이면 충분합니다. 아직 주소가 없으면 '준비 중'이라고 적어 주세요. 주소가 없으면 실측 범위가 줄어들 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 현금영수증·세금계산서는 발행되나요?</p>
+        <p class="faq-a">네. 필요하시면 래피드 상품 문의 또는 neomallkorea@gmail.com 으로 알려 주세요. 발행 방법을 안내드립니다.</p>
       </div>
     </div>
   </section>
@@ -321,8 +342,8 @@
   </section>
 
   <footer>
-    <p>이 진단은 업무 도구와 운영 방식을 정리해 드리는 실무 컨설팅이며, 세무·법률·투자 자문이 아닙니다. 진단 결과에 따른 수익이나 매출을 보장하지 않습니다.</p>
-    <p>이 페이지에서는 결제가 이루어지지 않습니다. 신청서를 보내주시면 하루 안에 계좌이체 안내 메일을 보내드리고, 입금 확인 후 48시간 이내에 리포트를 발송합니다.</p>
+    <p>이 진단은 업무 도구와 운영 방식을 정리해 드리는 실무 컨설팅이며, 세무·법률·투자 자문이 아닙니다. 진단 결과에 따른 수익이나 매출을 보장하지 않습니다. 제작 대행이 아니라 진단과 방향 정리이며, 남은 작업은 혼자 이어가실 수 있도록 순서와 체크리스트로 드립니다.</p>
+    <p>결제와 신청은 래피드 상품 페이지에서 카드결제로 진행합니다. 계좌이체·구글폼 신청은 페이지 위 '계좌이체로 신청하기' 메뉴에서 확인하실 수 있습니다.</p>
     <p><a href="/blog/">흰달의 은퇴 머니노트 글 보기 →</a> · <a href="/ebooks/">전자책 모음</a> · <a href="/checklist/">무료 체크리스트</a> · <a href="/calc/">건보료 계산기</a></p>
     <p>© 흰달 (Whitemoon)</p>
   </footer>
